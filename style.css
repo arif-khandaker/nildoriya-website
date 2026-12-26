@@ -198,3 +198,4 @@ input.f:focus,textarea.f:focus,select.f:focus{border-color:var(--navy)}
 body.adm .hd,body.adm .ann,body.adm footer,body.adm .bnav,body.adm .inst{display:none}
 body.adm{padding-bottom:0}
 html{scroll-behavior:auto}
+.pay.zone div{cursor:pointer;border-color:var(--line)}.pay.zone div.on{border-color:var(--navy);background:#eef2fb;box-shadow:0 0 0 2px var(--navy) inset}

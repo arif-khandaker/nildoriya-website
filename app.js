@@ -3,7 +3,8 @@
 var BN="০১২৩৪৫৬৭৮৯",bn=function(s){return String(s).replace(/\d/g,function(d){return BN[d]})};
 var tk=function(n){return "৳"+bn(Number(n).toLocaleString("en-US"))};
 var $=function(s,r){return (r||document).querySelector(s)};
-var DELIV=75; // ডেমো: বই জংশনের মতো ধরা, আপনি বদলাতে পারবেন
+var DELIV_IN=40,DELIV_OUT=75; // ঢাকার ভেতরে ৪০, বাইরে ৭৫ — অর্ডারের সময় দিতে হয় না, বই হাতে পেয়ে দেওয়া
+var dv=function(z){return z==="out"?DELIV_OUT:DELIV_IN};
 var BOOKS=[],CART=[],app=$("#app");
 var ls={get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 var isNew=function(b){return b.pre||b.year>=2026};
@@ -43,7 +44,7 @@ function detail(slug){
  +(b.sample?'<button class="btn navy block" data-read="'+b.slug+'">📖 একটু পড়ে দেখুন</button>':'')
  +'<div class="gift"><div><span class="e">🖋️</span><span><b>লেখকের অটোগ্রাফ</b>বইয়ের ভেতরে লেখকের নিজ হাতের স্বাক্ষর</span></div><div><span class="e">✉️</span><span><b>নিজ হাতে লেখা দুটো চিঠি</b>লেখকের হাতে লেখা, বইয়ের সাথে উপহার</span></div></div>'
  +'<p class="hook">'+b.hook+'</p>'
- +'<div class="facts"><div><small>ধরন</small>'+b.genre+'</div><div><small>প্রকাশ</small>'+(b.yearTxt||"—")+'</div>'+(b.pages?'<div><small>পৃষ্ঠা</small>'+bn(b.pages)+'</div>':'')+'<div><small>ডেলিভারি</small>সারা দেশে '+tk(DELIV)+'</div></div></div></div>'
+ +'<div class="facts"><div><small>ধরন</small>'+b.genre+'</div><div><small>প্রকাশ</small>'+(b.yearTxt||"—")+'</div>'+(b.pages?'<div><small>পৃষ্ঠা</small>'+bn(b.pages)+'</div>':'')+'<div><small>ডেলিভারি চার্জ</small>ঢাকায় '+tk(DELIV_IN)+', ঢাকার বাইরে '+tk(DELIV_OUT)+'</div></div></div></div>'
  +(sim.length?'<section class="sec"><h2>এই ধরনের আরও বই</h2><div class="grid">'+sim.map(card).join("")+'</div></section>':'')+'</div>'
  +'<div class="sticky"><span class="p">'+tk(b.price)+'</span><button class="btn gold" data-one="'+b.slug+'"'+(b.out?' disabled':'')+'>⚡ '+(b.out?'স্টক শেষ':b.pre?'এক ক্লিকে প্রি-অর্ডার':'এক ক্লিকে অর্ডার')+'</button></div>';
  nav("books");document.title=b.title+" — নীল দরিয়া"}
@@ -65,30 +66,31 @@ function openSheet(h){$("#sheet").innerHTML=h;$("#sheet").className="sheet on";$
 function closeSheet(){$("#sheet").className="sheet";$("#ov").className="ov"}
 function orderSheet(){
  if(!CART.length){openSheet('<h3>আপনার ব্যাগ <button class="x" data-close>✕</button></h3><p class="fine">ব্যাগ খালি। পছন্দের বইয়ে ＋ চাপুন।</p>');return}
- var me=ls.get("nd_me",{name:"",phone:"",addr:""});
+ var me=ls.get("nd_me",{name:"",phone:"",addr:""});me.zone=me.zone||"in";var D=dv(me.zone);
  var sub=CART.reduce(function(a,c){return a+by(c.s).price*c.q},0);
  openSheet('<h3>এক ক্লিকে অর্ডার <button class="x" data-close>✕</button></h3>'
  +CART.map(function(c){var b=by(c.s);return '<div class="li"><img src="'+b.cover+'" alt=""><div class="t">'+b.title+'<small>'+tk(b.price)+'</small></div><div class="qty"><button data-q="'+c.s+'" data-d="-1">−</button><b>'+bn(c.q)+'</b><button data-q="'+c.s+'" data-d="1">＋</button></div></div>'}).join("")
  +'<label>আপনার নাম</label><input class="f" id="on" value="'+me.name+'" placeholder="পাঠকের নাম">'
  +'<label>মোবাইল নম্বর</label><input class="f" id="op" inputmode="numeric" value="'+me.phone+'" placeholder="০১৭XX-XXXXXX">'
  +'<label>পুরো ঠিকানা</label><textarea class="f" id="oa" rows="2" placeholder="বাসা, রোড, এলাকা, জেলা">'+me.addr+'</textarea>'
- +'<div class="pay"><div><b>✔ ক্যাশ অন ডেলিভারি</b><small>বই হাতে পেয়ে টাকা দিন</small></div></div>'
- +'<div class="sum"><div><span>বইয়ের দাম</span><span>'+tk(sub)+'</span></div><div><span>ডেলিভারি</span><span>'+tk(DELIV)+'</span></div><div class="tot"><span>সর্বমোট</span><span>'+tk(sub+DELIV)+'</span></div></div>'
- +'<button class="btn gold block" id="place">⚡ অর্ডার নিশ্চিত করুন · '+tk(sub+DELIV)+'</button><p class="fine">আপনার তথ্য ফোনে মনে থাকবে, পরেরবার এক চাপেই অর্ডার।</p>');
+ +'<label>কোথায় ডেলিভারি</label><div class="pay zone"><div data-zone="in" class="'+(me.zone==="in"?"on":"")+'"><b>ঢাকার ভেতরে</b><small>ডেলিভারি '+tk(DELIV_IN)+'</small></div><div data-zone="out" class="'+(me.zone==="out"?"on":"")+'"><b>ঢাকার বাইরে</b><small>ডেলিভারি '+tk(DELIV_OUT)+'</small></div></div>'
+ +'<div class="pay"><div><b>✔ ক্যাশ অন ডেলিভারি</b><small>এখন কিছুই দিতে হবে না। বই হাতে পেয়ে বইয়ের দাম ও ডেলিভারি চার্জ একসাথে দিন</small></div></div>'
+ +'<div class="sum"><div><span>বইয়ের দাম</span><span>'+tk(sub)+'</span></div><div><span>ডেলিভারি চার্জ (বই হাতে পেয়ে)</span><span>'+tk(D)+'</span></div><div class="tot"><span>সর্বমোট</span><span>'+tk(sub+D)+'</span></div></div>'
+ +'<button class="btn gold block" id="place">⚡ অর্ডার নিশ্চিত করুন · '+tk(sub+D)+'</button><p class="fine">আপনার তথ্য ফোনে মনে থাকবে, পরেরবার এক চাপেই অর্ডার।</p>');
 }
 async function place(){
  var btn=$("#place");
  var n=$("#on").value.trim(),p=$("#op").value.trim().replace(/[০-৯]/g,function(d){return BN.indexOf(d)}),a=$("#oa").value.trim();
  if(n.length<2||!/^01\d{9}$/.test(p)||a.length<8){toast("নাম, ১১ সংখ্যার মোবাইল নম্বর আর পুরো ঠিকানা দিন");return}
- ls.set("nd_me",{name:n,phone:p,addr:a});
- var sub=CART.reduce(function(s,c){return s+by(c.s).price*c.q},0),d=new Date(),id="ND-"+String(d.getFullYear()).slice(2)+("0"+(d.getMonth()+1)).slice(-2)+("0"+d.getDate()).slice(-2)+"-"+Math.random().toString(36).slice(2,6).toUpperCase();
- var o={id:id,name:n,phone:p,addr:a,items:CART.map(function(c){return {t:by(c.s).title,s:c.s,q:c.q,p:by(c.s).price}}),sub:sub,delivery:DELIV,total:sub+DELIV,st:0};
+ ls.set("nd_me",{name:n,phone:p,addr:a,zone:(ls.get("nd_me",{}).zone||"in")});
+ var zone=(ls.get("nd_me",{}).zone)||"in",D=dv(zone),sub=CART.reduce(function(s,c){return s+by(c.s).price*c.q},0),d=new Date(),id="ND-"+String(d.getFullYear()).slice(2)+("0"+(d.getMonth()+1)).slice(-2)+("0"+d.getDate()).slice(-2)+"-"+Math.random().toString(36).slice(2,6).toUpperCase();
+ var o={id:id,name:n,phone:p,addr:a,items:CART.map(function(c){return {t:by(c.s).title,s:c.s,q:c.q,p:by(c.s).price}}),sub:sub,zone:zone,delivery:D,total:sub+D,st:0};
  btn.disabled=true;btn.textContent="পাঠানো হচ্ছে…";
  var ok=await saveOrder(o);
- var wa=CFG.whatsapp?("https://wa.me/"+CFG.whatsapp+"?text="+encodeURIComponent("নীল দরিয়ায় অর্ডার "+id+"\n"+o.items.map(function(i){return i.t+" × "+i.q}).join("\n")+"\nমোট: "+o.total+" টাকা (ক্যাশ অন ডেলিভারি)\nনাম: "+n+"\nমোবাইল: "+p+"\nঠিকানা: "+a)):"";
+ var wa=CFG.whatsapp?("https://wa.me/"+CFG.whatsapp+"?text="+encodeURIComponent("নীল দরিয়ায় অর্ডার "+id+"\n"+o.items.map(function(i){return i.t+" × "+i.q}).join("\n")+"\nডেলিভারি ("+(zone==="out"?"ঢাকার বাইরে":"ঢাকার ভেতরে")+"): "+D+" টাকা\nমোট: "+o.total+" টাকা (ক্যাশ অন ডেলিভারি)\nনাম: "+n+"\nমোবাইল: "+p+"\nঠিকানা: "+a)):"";
  if(!ok&&!wa){btn.disabled=false;btn.textContent="আবার চেষ্টা করুন";toast("অর্ডার পাঠানো যায়নি, একটু পরে আবার চেষ্টা করুন");return}
  ls.set("nd_last",id);CART=[];cartSave();
- openSheet('<div class="ok"><div class="ck">✓</div><h3 style="justify-content:center">'+(ok?'অর্ডার পেয়ে গেছি!':'প্রায় হয়ে গেছে')+'</h3><div class="post">'+id+'</div>'+(ok?'<p>'+n+', আমরা শীঘ্রই ফোন করে নিশ্চিত করব।<br>বই হাতে পেয়ে '+tk(o.total)+' দিন।</p>':'<p>অর্ডারটি আমাদের কাছে পাঠাতে নিচের বাটনে চাপুন (WhatsApp খুলবে)।</p><a class="btn gold block" href="'+wa+'" target="_blank" rel="noopener">WhatsApp-এ অর্ডার পাঠান</a>')+'<div class="sum"><div class="tot"><span>পেমেন্ট</span><span>ক্যাশ অন ডেলিভারি</span></div></div>'+(ok?'<a class="btn navy block" href="/track/">অর্ডারের অবস্থা দেখুন</a>':'')+'<button class="btn line block" style="margin-top:8px;color:var(--navy)" data-close>আরও বই দেখি</button></div>')}
+ openSheet('<div class="ok"><div class="ck">✓</div><h3 style="justify-content:center">'+(ok?'অর্ডার পেয়ে গেছি!':'প্রায় হয়ে গেছে')+'</h3><div class="post">'+id+'</div>'+(ok?'<p>'+n+', আমরা শীঘ্রই ফোন করে নিশ্চিত করব।<br>বই হাতে পেয়ে '+tk(o.total)+' দিন (বই + ডেলিভারি '+tk(D)+').</p>':'<p>অর্ডারটি আমাদের কাছে পাঠাতে নিচের বাটনে চাপুন (WhatsApp খুলবে)।</p><a class="btn gold block" href="'+wa+'" target="_blank" rel="noopener">WhatsApp-এ অর্ডার পাঠান</a>')+'<div class="sum"><div class="tot"><span>পেমেন্ট</span><span>ক্যাশ অন ডেলিভারি</span></div></div>'+(ok?'<a class="btn navy block" href="/track/">অর্ডারের অবস্থা দেখুন</a>':'')+'<button class="btn line block" style="margin-top:8px;color:var(--navy)" data-close>আরও বই দেখি</button></div>')}
 function reader(slug){var b=by(slug);if(!b||!b.sample)return;var r=$("#rd");
  r.innerHTML='<div class="top"><b>'+b.title+' — একটু পড়ে দেখুন</b><button class="x" data-rclose>✕</button></div><div class="pages">'+b.sample.map(function(p){return '<div class="pg">'+(p.h?'<h4>'+p.h+'</h4>':'')+p.p.map(function(t){return '<p>'+t+'</p>'}).join("")+'<div class="n">— '+bn(p.n)+' —</div></div>'}).join("")+'<div class="end"><b>পড়ে ভালো লাগলে?</b><br><button class="btn gold" style="margin-top:8px" data-one="'+b.slug+'" data-rclose>⚡ এক ক্লিকে অর্ডার</button></div></div>';r.className="rd on"}
 function toast(m){var t=$("#toast");t.textContent=m;t.className="toast on";setTimeout(function(){t.className="toast"},2600)}
@@ -108,6 +110,7 @@ document.addEventListener("click",function(e){var t=e.target;
  var r=t.closest("[data-read]");if(r){reader(r.dataset.read);return}
  if(t.closest("[data-rclose]")){$("#rd").className="rd";return}
  var qq=t.closest("[data-q]");if(qq){var c=CART.filter(function(x){return x.s===qq.dataset.q})[0];c.q+=+qq.dataset.d;if(c.q<1)CART=CART.filter(function(x){return x!==c});cartSave();orderSheet();return}
+ var z=t.closest("[data-zone]");if(z){var m=ls.get("nd_me",{name:"",phone:"",addr:""});m.name=$("#on").value;m.phone=$("#op").value;m.addr=$("#oa").value;m.zone=z.dataset.zone;ls.set("nd_me",m);orderSheet();return}
  if(t.id==="place"){place();return}
  if(t.closest("[data-close]")||t.id==="ov"){closeSheet()}
  if(t.closest("#bagb")||t.closest("#bn-bag")){e.preventDefault();orderSheet()}

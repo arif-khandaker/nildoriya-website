@@ -12,7 +12,7 @@ service cloud.firestore {
     match /orders/{id} {
       // যে কেউ নতুন অর্ডার দিতে পারে (বৈধ আকারে), কিন্তু শুধু অ্যাডমিন সব অর্ডার দেখতে ও অবস্থা বদলাতে পারে।
       allow create: if id.matches('ND-[0-9]{6}-[0-9A-Z]{4}')
-        && request.resource.data.keys().hasOnly(['id','name','phone','addr','items','sub','delivery','total','st','createdAt'])
+        && request.resource.data.keys().hasOnly(['id','name','phone','addr','items','sub','zone','delivery','total','st','createdAt'])
         && request.resource.data.st == 0
         && request.resource.data.name is string && request.resource.data.name.size() < 100
         && request.resource.data.phone.matches('01[0-9]{9}')
