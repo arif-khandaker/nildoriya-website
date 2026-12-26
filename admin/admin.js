@@ -13,7 +13,19 @@ if (!cfg || !cfg.projectId) {
   const [appM, authM, fs] = await Promise.all([import(B + "firebase-app.js"), import(B + "firebase-auth.js"), import(B + "firebase-firestore.js")]);
   const app = appM.initializeApp(cfg), au = authM.getAuth(app), db = fs.getFirestore(app);
   let ORD = [], first = true, unseen = 0, unsub = null, alertO = null;
-  const beep = () => { try { const c = new (window.AudioContext || window.webkitAudioContext)(), o = c.createOscillator(), g = c.createGain(); o.connect(g); g.connect(c.destination); o.frequency.value = 880; g.gain.value = .15; o.start(); setTimeout(() => o.frequency.value = 1175, 140); setTimeout(() => o.stop(), 320); } catch (e) {} };
+  let AC = null, SWR = null, WL = null;
+  const unlock = () => { try { if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === "suspended") AC.resume(); } catch (e) {} };
+  ["click", "touchstart", "keydown"].forEach(ev => document.addEventListener(ev, unlock, { passive: true }));
+  const beep = () => { try { unlock(); const c = AC, o = c.createOscillator(), g = c.createGain(); o.connect(g); g.connect(c.destination); o.frequency.value = 880; g.gain.value = .3; o.start(); setTimeout(() => o.frequency.value = 1175, 160); setTimeout(() => { o.frequency.value = 880 }, 320); setTimeout(() => o.stop(), 520); } catch (e) {} try { navigator.vibrate && navigator.vibrate([250, 120, 250, 120, 400]); } catch (e) {} };
+  const getSW = async () => { if (SWR) return SWR; try { if ("serviceWorker" in navigator) SWR = await navigator.serviceWorker.register("/sw.js", { scope: "/" }).then(() => navigator.serviceWorker.ready); } catch (e) {} return SWR; };
+  const notify = async (o) => {
+    if (!("Notification" in window) || Notification.permission !== "granted") return;
+    const opt = { body: o.name + " · " + tk(o.total), icon: "/logo-icon.png", badge: "/logo-icon.png", tag: o.id, renotify: true, vibrate: [250, 120, 250, 120, 400], requireInteraction: true };
+    try { const r = await getSW(); if (r && r.showNotification) { await r.showNotification("🔔 নীল দরিয়া: নতুন অর্ডার", opt); return; } } catch (e) {}
+    try { new Notification("🔔 নীল দরিয়া: নতুন অর্ডার", opt); } catch (e) {}
+  };
+  const keepAwake = async () => { try { if ("wakeLock" in navigator && document.visibilityState === "visible" && !WL) { WL = await navigator.wakeLock.request("screen"); WL.addEventListener("release", () => { WL = null; }); } } catch (e) {} };
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { keepAwake(); unseen = 0; document.title = "অর্ডার বোর্ড — নীল দরিয়া"; } });
   const draw = () => {
     const pend = ORD.filter(o => o.st < 3).length, sum = ORD.reduce((a, o) => a + (o.total || 0), 0);
     root.innerHTML = '<div class="bar"><b class="tiro" style="font-size:18px">নীল দরিয়া · অর্ডার বোর্ড</b><span class="live">লাইভ</span></div><div class="wrapd">'
@@ -22,19 +34,19 @@ if (!cfg || !cfg.projectId) {
       + (alertO ? '<div class="alert">🔔 <b>নতুন অর্ডার এসেছে!</b>' + esc(alertO.name) + ' — ' + alertO.items.map(i => esc(i.t) + ' × ' + bn(i.q)).join(", ") + ' · ' + tk(alertO.total) + '<br><small>' + esc(alertO.id) + ' · ' + esc(alertO.phone) + '</small></div>' : "")
       + ORD.map(o => '<div class="ord' + (o.st >= 3 ? ' done' : '') + '"><div class="h"><span>' + esc(o.name) + '</span><span>' + tk(o.total) + '</span></div><small>' + esc(o.id) + ' · <a href="tel:' + esc(o.phone) + '" style="color:#f0b13a">' + esc(o.phone) + '</a></small><div>' + o.items.map(i => esc(i.t) + ' × ' + bn(i.q)).join(", ") + '</div><small>' + esc(o.addr) + '</small><div class="st">' + STEPS.map((s, i) => '<button data-o="' + esc(o.id) + '" data-s="' + i + '" class="' + (o.st === i ? 'on' : '') + '">' + s + '</button>').join("") + '</div></div>').join("")
       + (ORD.length ? "" : '<p style="padding:20px;text-align:center;color:#a9b7de">এখনো কোনো অর্ডার নেই।</p>') + '</div>';
-    const nb = document.getElementById("nb"); if (nb) nb.onclick = () => Notification.requestPermission().then(draw);
+    const nb = document.getElementById("nb"); if (nb) nb.onclick = () => { unlock(); Notification.requestPermission().then(() => { getSW(); draw(); }); };
   };
   root.onclick = async e => { const t = e.target.closest("[data-o]"); if (!t) return; try { await fs.updateDoc(fs.doc(db, "orders", t.dataset.o), { st: +t.dataset.s }); } catch (err) { alert("বদলানো যায়নি"); } };
   const watch = () => {
     unsub = fs.onSnapshot(fs.query(fs.collection(db, "orders"), fs.orderBy("createdAt", "desc"), fs.limit(200)), snap => {
       ORD = snap.docs.map(d => d.data());
       if (!first) snap.docChanges().forEach(c => { if (c.type === "added") { alertO = c.doc.data(); unseen++; beep(); document.title = "(" + bn(unseen) + ") 🔔 নতুন অর্ডার";
-        try { if ("Notification" in window && Notification.permission === "granted") new Notification("🔔 নীল দরিয়া: নতুন অর্ডার", { body: alertO.name + " · " + tk(alertO.total), icon: "/logo-icon.png" }); } catch (e) {} } });
+        notify(alertO); } });
       first = false; draw();
     }, () => { root.innerHTML = '<p style="padding:20px">অর্ডার পড়ার অনুমতি নেই। এই Google ইমেইলটি admins তালিকায় আছে কি না দেখুন।</p>'; });
   };
   authM.onAuthStateChanged(au, u => {
     if (!u) { if (unsub) unsub(); root.innerHTML = '<div class="bar"><b class="tiro">নীল দরিয়া · অর্ডার বোর্ড</b></div><div style="padding:24px;text-align:center"><p style="margin-bottom:14px">শুধু অ্যাডমিনের জন্য</p><button class="btn gold" id="login">Google দিয়ে ঢুকুন</button></div>'; document.getElementById("login").onclick = () => authM.signInWithPopup(au, new authM.GoogleAuthProvider()); }
-    else watch();
+    else { watch(); keepAwake(); getSW(); }
   });
 }
