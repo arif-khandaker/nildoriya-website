@@ -2,7 +2,8 @@
 """books.json থেকে প্রতিটি বইয়ের আলাদা পাতা (/b/<slug>/), /books/, /track/, হোম ও 404 বানায়।
 চালানোর নিয়ম: python3 tools/build_pages.py   (NOINDEX = False করলে গুগলে ঢোকার অনুমতি দেয়)"""
 import json,os,html
-NOINDEX=True   # লঞ্চের আগে True। লঞ্চের দিন False করে আবার চালাবেন।
+NOINDEX=False  # লঞ্চ হয়ে গেছে: গুগল সূচিতে নেবে। (আবার বন্ধ করতে True)
+TODAY='2026-12-27'
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BOOKS=json.load(open(os.path.join(ROOT,'books.json'),encoding='utf-8'))
 BN="০১২৩৪৫৬৭৮৯"
@@ -30,7 +31,7 @@ SHELL='''<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="
 def write(path,**k):
     d=os.path.join(ROOT,path.strip('/'));os.makedirs(d,exist_ok=True)
     k.setdefault('slug','');k.setdefault('ld','');k.setdefault('noscript','');k.setdefault('ogt','website');k.setdefault('img','/logo-wide.png')
-    k['robots']='\n<meta name="robots" content="noindex,nofollow">' if NOINDEX else ''
+    k['robots']='\n<meta name="robots" content="noindex,nofollow">' if (NOINDEX or k.pop('noidx',False)) else ''
     k['path']=path if path.endswith('/') else path+'/'
     out=SHELL.format(**k)
     open(os.path.join(d,'index.html'),'w',encoding='utf-8').write(out)
@@ -39,7 +40,7 @@ write('/',title='নীল দরিয়া — আরিফ খন্দক�
       noscript='<div class="wrap"><h1>নীল দরিয়া</h1><p>'+e(home_desc)+'</p><p><a href="/books/">সব বই দেখুন</a></p></div>')
 write('/books/',title='সব বই — আরিফ খন্দকার | নীল দরিয়া',desc='আরিফ খন্দকারের '+bn(len(BOOKS))+'টি বই: থ্রিলার, উপন্যাস, কবিতা। নতুন বই আগে।',page='books',
       noscript='<div class="wrap"><h1>আরিফ খন্দকারের বই</h1><ul>'+''.join('<li><a href="/b/%s/">%s</a></li>'%(b['slug'],e(b['title'])) for b in BOOKS)+'</ul></div>')
-write('/track/',title='অর্ডার ট্র্যাক | নীল দরিয়া',desc='অর্ডার নম্বর দিয়ে আপনার বইয়ের অবস্থা দেখুন।',page='track')
+write('/track/',title='অর্ডার ট্র্যাক | নীল দরিয়া',desc='অর্ডার নম্বর দিয়ে আপনার বইয়ের অবস্থা দেখুন।',page='track',noidx=True)
 for b in BOOKS:
     d=b['hook']+' দাম '+bn(b['price'])+' টাকা। লেখকের অটোগ্রাফ ও নিজ হাতে লেখা চিঠিসহ।'
     ld={"@context":"https://schema.org","@type":"Book","name":b['title'],"author":{"@type":"Person","name":"আরিফ খন্দকার"},"genre":b['genre'],"inLanguage":"bn","image":"https://nildoriya.com/"+b['cover'],"description":b['hook'],
@@ -51,4 +52,7 @@ for b in BOOKS:
           ld='\n<script type="application/ld+json">'+json.dumps(ld,ensure_ascii=False)+'</script>',
           noscript='<div class="wrap"><h1>%s</h1><p>লেখক: আরিফ খন্দকার · %s</p><p>%s</p><p>দাম: %s টাকা</p></div>'%(e(b['title']),e(b['genre']),e(b['hook']),bn(b['price'])))
 open(os.path.join(ROOT,'404.html'),'w',encoding='utf-8').write('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>পাতাটি পাওয়া যায়নি | নীল দরিয়া</title><body style="font-family:sans-serif;text-align:center;padding:60px;color:#0b2559"><h1>পাতাটি পাওয়া যায়নি</h1><p><a href="/">নীল দরিয়ার হোমে ফিরুন</a></p>')
-print('pages:',3+len(BOOKS))
+urls=['/','/books/']+['/b/%s/'%b['slug'] for b in BOOKS]
+open(os.path.join(ROOT,'sitemap.xml'),'w',encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join('<url><loc>https://nildoriya.com%s</loc><lastmod>%s</lastmod></url>\n'%(u,TODAY) for u in urls)+'</urlset>\n')
+open(os.path.join(ROOT,'robots.txt'),'w',encoding='utf-8').write('User-agent: *\nAllow: /\n\nSitemap: https://nildoriya.com/sitemap.xml\n')
+print('pages:',3+len(BOOKS),'sitemap urls:',len(urls))
