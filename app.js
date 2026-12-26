@@ -57,6 +57,7 @@ function track(){
 /* ---------- অর্ডার সংরক্ষণ (Firebase Firestore) ---------- */
 var CFG=window.ND_CONFIG||{};
 function fbp(){if(fbp.c)return fbp.c;fbp.c=(async function(){if(!CFG.firebase||!CFG.firebase.projectId)return null;var B="https://www.gstatic.com/firebasejs/10.12.2/";var m=await Promise.all([import(B+"firebase-app.js"),import(B+"firebase-firestore.js")]);var a=m[0].getApps().length?m[0].getApp():m[0].initializeApp(CFG.firebase);return {fs:m[1],db:m[1].getFirestore(a)}})().catch(function(){return null});return fbp.c}
+function ntfyPush(o){try{var t=CFG.ntfy;if(!t)return;var ttl="🔔 নতুন অর্ডার "+tk(o.total),msg=o.id+"\n"+o.items.map(function(i){return i.t+" × "+i.q}).join(", ");fetch("https://ntfy.sh/"+encodeURIComponent(t)+"?title="+encodeURIComponent(ttl)+"&priority=5&tags=bell&click="+encodeURIComponent("https://nildoriya.com/admin/"),{method:"POST",body:msg,mode:"no-cors",keepalive:true}).catch(function(){})}catch(e){}}
 async function saveOrder(o){var b=await fbp();if(!b)return false;try{await b.fs.setDoc(b.fs.doc(b.db,"orders",o.id),Object.assign({},o,{createdAt:b.fs.serverTimestamp()}));return true}catch(e){return false}}
 async function getOrder(id){var b=await fbp();if(!b)return null;try{var d=await b.fs.getDoc(b.fs.doc(b.db,"orders",id));return d.exists()?d.data():null}catch(e){return null}}
 /* ---------- cart / order ---------- */
@@ -87,6 +88,7 @@ async function place(){
  var o={id:id,name:n,phone:p,addr:a,items:CART.map(function(c){return {t:by(c.s).title,s:c.s,q:c.q,p:by(c.s).price}}),sub:sub,zone:zone,delivery:D,total:sub+D,st:0};
  btn.disabled=true;btn.textContent="পাঠানো হচ্ছে…";
  var ok=await saveOrder(o);
+ if(ok)ntfyPush(o);
  var wa=CFG.whatsapp?("https://wa.me/"+CFG.whatsapp+"?text="+encodeURIComponent("নীল দরিয়ায় অর্ডার "+id+"\n"+o.items.map(function(i){return i.t+" × "+i.q}).join("\n")+"\nডেলিভারি ("+(zone==="out"?"ঢাকার বাইরে":"ঢাকার ভেতরে")+"): "+D+" টাকা\nমোট: "+o.total+" টাকা (ক্যাশ অন ডেলিভারি)\nনাম: "+n+"\nমোবাইল: "+p+"\nঠিকানা: "+a)):"";
  if(!ok&&!wa){btn.disabled=false;btn.textContent="আবার চেষ্টা করুন";toast("অর্ডার পাঠানো যায়নি, একটু পরে আবার চেষ্টা করুন");return}
  ls.set("nd_last",id);CART=[];cartSave();
