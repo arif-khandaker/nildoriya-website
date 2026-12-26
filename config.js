@@ -1,6 +1,7 @@
 /* নীল দরিয়া — সাইটের সেটিং।
    firebase: Firebase কনসোল থেকে পাওয়া Web app config (এগুলো গোপন নয়, নিরাপত্তা আসে firestore.rules থেকে)।
    ntfy: নতুন অর্ডারের খবর ফোনে পাঠানোর টপিক (ntfy অ্যাপে এই নামে সাবস্ক্রাইব করুন)। বার্তায় ক্রেতার নাম/ফোন/ঠিকানা যায় না।
+   form: নতুন অর্ডারের খবর Google Form-এ যায়, Form মালিকের Gmail-এ নোটিফিকেশন আসে (শুধু অর্ডার নম্বর, বইয়ের নাম, মোট; ক্রেতার তথ্য নয়)।
    whatsapp: Firebase ব্যর্থ হলে অর্ডার এই নম্বরে WhatsApp-এ পাঠানোর বিকল্প। */
 window.ND_CONFIG = {
   firebase: {
@@ -12,5 +13,6 @@ window.ND_CONFIG = {
     appId: "1:73917316133:web:e27e347972ac4ba82f53cc"
   },
   ntfy: "nd-a1b54a8d8420ccd2ba33",
+  form: { id: "1FAIpQLSf0-SKj-atVrMUNDH6zUwF5tTs_NQlCbo7z8Bmu4n2fl48iGg", entry: "entry.1051039310" },
   whatsapp: "8801823818887"
 };
