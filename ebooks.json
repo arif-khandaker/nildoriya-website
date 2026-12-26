@@ -1,0 +1,83 @@
+[
+ {
+  "slug": "brishti-tomake-dilam",
+  "title": "বৃষ্টি তোমাকে দিলাম",
+  "genre": "উপন্যাস",
+  "publisher": "বইটই",
+  "price": "",
+  "cover": "covers/eb-brishti-tomake-dilam.webp",
+  "url": "https://boijunction.com/b/brishti-tomake-dilam/"
+ },
+ {
+  "slug": "ek-dupurer-nirjonotay",
+  "title": "এক দুপুরের নির্জনতায়",
+  "genre": "উপন্যাস",
+  "publisher": "বইটই",
+  "price": "৫০",
+  "cover": "covers/eb-ek-dupurer-nirjonotay.webp",
+  "url": "https://boijunction.com/b/ek-dupurer-nirjonotay/"
+ },
+ {
+  "slug": "holud-fuler-khopa",
+  "title": "হলুদ ফুলের খোঁপা",
+  "genre": "উপন্যাস",
+  "publisher": "বইটই",
+  "price": "৫০",
+  "cover": "covers/eb-holud-fuler-khopa.webp",
+  "url": "https://boijunction.com/b/holud-fuler-khopa/"
+ },
+ {
+  "slug": "ei-shohore-shiuli-fote",
+  "title": "এই শহরে শিউলি ফোটে",
+  "genre": "উপন্যাস",
+  "publisher": "বইটই",
+  "price": "৫০",
+  "cover": "covers/eb-ei-shohore-shiuli-fote.webp",
+  "url": "https://boijunction.com/b/ei-shohore-shiuli-fote/"
+ },
+ {
+  "slug": "sedin-brishti-holo",
+  "title": "সেদিন বৃষ্টি হলো",
+  "genre": "থ্রিলার উপন্যাস",
+  "publisher": "বইটই",
+  "price": "১০০",
+  "cover": "covers/eb-sedin-brishti-holo.webp",
+  "url": "https://boijunction.com/b/sedin-brishti-holo/"
+ },
+ {
+  "slug": "topon-bagchir-ekdin",
+  "title": "তপন বাগচীর একদিন",
+  "genre": "গল্পগ্রন্থ",
+  "publisher": "বইঘর",
+  "price": "৪০",
+  "cover": "covers/eb-topon-bagchir-ekdin.webp",
+  "url": "https://boijunction.com/b/topon-bagchir-ekdin/"
+ },
+ {
+  "slug": "sedin-choitromash",
+  "title": "সেদিন চৈত্রমাস",
+  "genre": "উপন্যাস",
+  "publisher": "বইঘর",
+  "price": "৭৫",
+  "cover": "covers/eb-sedin-choitromash.webp",
+  "url": "https://boijunction.com/b/sedin-choitromash/"
+ },
+ {
+  "slug": "laboni",
+  "title": "লাবনী",
+  "genre": "গল্পগ্রন্থ",
+  "publisher": "বইঘর",
+  "price": "৩০",
+  "cover": "covers/eb-laboni.webp",
+  "url": "https://boijunction.com/b/laboni/"
+ },
+ {
+  "slug": "je-nodi-fere-na",
+  "title": "যে নদী ফেরে না",
+  "genre": "গল্পগ্রন্থ",
+  "publisher": "বইঘর",
+  "price": "৯০",
+  "cover": "covers/eb-je-nodi-fere-na.webp",
+  "url": "https://boijunction.com/b/je-nodi-fere-na/"
+ }
+]
