@@ -1,0 +1,12 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>ntfy পরীক্ষা</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;padding:16px;max-width:560px;margin:auto}button{display:block;width:100%;padding:14px;margin:10px 0;font-size:17px;border:0;border-radius:10px;background:#14265a;color:#fff}pre{white-space:pre-wrap;background:#f3f0e8;padding:10px;border-radius:8px;min-height:3em}</style></head><body>
+<h2>ntfy পরীক্ষা</h2><p>তিনটা বাটন একে একে চাপো। প্রতিটার পর নিচের লেখা আর ntfy অ্যাপ দেখো।</p>
+<button id="a">ক) fetch (ফলাফল দেখা যাবে)</button><button id="b">খ) fetch no-cors</button><button id="c">গ) ছবির মতো (Image)</button><pre id="o">অপেক্ষা…</pre>
+<script src="/config.js"></script><script>
+var t=(window.ND_CONFIG||{}).ntfy,o=document.getElementById("o");
+function u(n){return "https://ntfy.sh/"+encodeURIComponent(t)+"/publish?title="+encodeURIComponent("পরীক্ষা "+n)+"&message="+encodeURIComponent("সাইট থেকে "+n)+"&priority=5"}
+function log(m){o.textContent=m+"\n"+o.textContent}
+document.getElementById("a").onclick=function(){log("ক: পাঠানো হচ্ছে…");fetch(u("ক")).then(function(r){return r.text().then(function(x){log("ক: HTTP "+r.status+" "+x.slice(0,120))})}).catch(function(e){log("ক: ERROR "+e)})};
+document.getElementById("b").onclick=function(){log("খ: পাঠানো হচ্ছে…");fetch(u("খ"),{mode:"no-cors"}).then(function(r){log("খ: গেছে (type="+r.type+")")}).catch(function(e){log("খ: ERROR "+e)})};
+document.getElementById("c").onclick=function(){var i=new Image;i.onload=function(){log("গ: onload")};i.onerror=function(){log("গ: onerror (ছবি নয়, স্বাভাবিক — অ্যাপ দেখো)")};i.src=u("গ");log("গ: পাঠানো হচ্ছে…")};
+</script></body></html>
