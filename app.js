@@ -43,6 +43,7 @@ function shop(){
   if(location.hash==="#ebooks")setTimeout(function(){el.scrollIntoView()},60)}).catch(function(){})}
 function detail(slug){
  var b=by(slug);if(!b){location.href="/";return}
+ if(b.price)FBQ("track","ViewContent",fbItem(b));
  var sim=sortBooks(BOOKS).filter(function(x){return x.slug!==slug&&x.genre===b.genre&&!x.out}).slice(0,5);
  app.innerHTML='<div class="wrap"><div class="crumb"><a href="/">হোম</a> › <a href="/books/">সব বই</a> › '+b.title+'</div><div class="bk"><div class="cv">'+tag(b)+'<img src="'+b.cover+'" alt="'+b.title+'"></div><div>'
  +'<h1>'+b.title+'</h1><div class="meta">লেখক: <b>আরিফ খন্দকার</b> · '+b.genre+'</div><div class="big">'+pr(b)+'</div>'
@@ -62,6 +63,14 @@ function track(){
  $("#tgo").onclick=go;if(q)go();nav("track")}
 /* ---------- অর্ডার সংরক্ষণ (Firebase Firestore) ---------- */
 var CFG=window.ND_CONFIG||{};
+/* Meta (ফেসবুক) পিক্সেল: config.js-এ fbPixel নম্বর বসালে চালু হয়। ক্রেতার নাম/ফোন/ঠিকানা কখনো পাঠানো হয় না। */
+var FBQ=function(){};
+(function(){var id=CFG.fbPixel;if(!id)return;
+ !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
+ window.fbq("init",String(id));window.fbq("track","PageView");
+ FBQ=function(){try{window.fbq.apply(null,arguments)}catch(e){}}})();
+var fbItem=function(b){return {content_ids:[b.slug],content_name:b.title,content_type:"product",value:b.price,currency:"BDT"}};
+var icDone=false;
 function fbp(){if(fbp.c)return fbp.c;fbp.c=(async function(){if(!CFG.firebase||!CFG.firebase.projectId)return null;var B="https://www.gstatic.com/firebasejs/10.12.2/";var m=await Promise.all([import(B+"firebase-app.js"),import(B+"firebase-firestore.js")]);var a=m[0].getApps().length?m[0].getApp():m[0].initializeApp(CFG.firebase);return {fs:m[1],db:m[1].getFirestore(a)}})().catch(function(){return null});return fbp.c}
 function formPush(o){try{var f=CFG.form;if(!f)return;var b=new URLSearchParams();b.set(f.entry,"🔔 "+o.id+" | "+o.items.map(function(i){return i.t+" × "+i.q}).join(", ")+" | "+tk(o.total)+" | "+o.name+" | "+o.phone+" | "+o.addr);fetch("https://docs.google.com/forms/d/e/"+f.id+"/formResponse",{method:"POST",mode:"no-cors",body:b,keepalive:true}).catch(function(){})}catch(e){}}
 function ntfyPush(o){try{var t=CFG.ntfy;if(!t)return;var ttl="🔔 নতুন অর্ডার "+tk(o.total),msg=o.id+"\n"+o.items.map(function(i){return i.t+" × "+i.q}).join(", ");var u="https://ntfy.sh/"+encodeURIComponent(t)+"/publish?title="+encodeURIComponent(ttl)+"&message="+encodeURIComponent(msg)+"&priority=5&tags=bell&click="+encodeURIComponent("https://nildoriya.com/admin/");try{fetch(u,{mode:"no-cors",keepalive:true}).catch(function(){(new Image).src=u})}catch(e){(new Image).src=u}}catch(e){}}
@@ -69,11 +78,12 @@ async function saveOrder(o){var b=await fbp();if(!b)return false;try{await b.fs.
 async function getOrder(id){var b=await fbp();if(!b)return null;try{var d=await b.fs.getDoc(b.fs.doc(b.db,"orders",id));return d.exists()?d.data():null}catch(e){return null}}
 /* ---------- cart / order ---------- */
 function cartSave(){ls.set("nd_cart",CART);var n=CART.reduce(function(a,c){return a+c.q},0),e=$("#bagn");e.textContent=bn(n);e.className=n?"on":""}
-function add(slug,one){var b=by(slug);if(!b||b.out)return;var c=CART.filter(function(x){return x.s===slug})[0];if(one)CART=[];if(c&&!one)c.q++;else CART.push({s:slug,q:1});cartSave()}
+function add(slug,one){var b=by(slug);if(!b||b.out)return;FBQ("track","AddToCart",fbItem(b));var c=CART.filter(function(x){return x.s===slug})[0];if(one)CART=[];if(c&&!one)c.q++;else CART.push({s:slug,q:1});cartSave()}
 function openSheet(h){$("#sheet").innerHTML=h;$("#sheet").className="sheet on";$("#ov").className="ov on"}
-function closeSheet(){$("#sheet").className="sheet";$("#ov").className="ov"}
+function closeSheet(){icDone=false;$("#sheet").className="sheet";$("#ov").className="ov"}
 function orderSheet(){
  if(!CART.length){openSheet('<h3>আপনার ব্যাগ <button class="x" data-close>✕</button></h3><p class="fine">ব্যাগ খালি। পছন্দের বইয়ে ＋ চাপুন।</p>');return}
+ if(!icDone){icDone=true;FBQ("track","InitiateCheckout",{content_ids:CART.map(function(c){return c.s}),content_type:"product",num_items:CART.reduce(function(s,c){return s+c.q},0),value:CART.reduce(function(s,c){return s+by(c.s).price*c.q},0),currency:"BDT"})}
  var me=ls.get("nd_me",{name:"",phone:"",addr:""});me.zone=me.zone||"in";var D=dv(me.zone);
  var sub=CART.reduce(function(a,c){return a+by(c.s).price*c.q},0);
  openSheet('<h3>এক ক্লিকে অর্ডার <button class="x" data-close>✕</button></h3>'
@@ -95,7 +105,7 @@ async function place(){
  var o={id:id,name:n,phone:p,addr:a,items:CART.map(function(c){return {t:by(c.s).title,s:c.s,q:c.q,p:by(c.s).price}}),sub:sub,zone:zone,delivery:D,total:sub+D,st:0};
  btn.disabled=true;btn.textContent="পাঠানো হচ্ছে…";
  var ok=await saveOrder(o);
- if(ok){ntfyPush(o);formPush(o)}
+ if(ok){ntfyPush(o);formPush(o);FBQ("track","Purchase",{content_ids:o.items.map(function(i){return i.s}),content_type:"product",num_items:o.items.reduce(function(s,i){return s+i.q},0),value:o.total,currency:"BDT"})}
  var wa=CFG.whatsapp?("https://wa.me/"+CFG.whatsapp+"?text="+encodeURIComponent("নীল দরিয়ায় অর্ডার "+id+"\n"+o.items.map(function(i){return i.t+" × "+i.q}).join("\n")+"\nডেলিভারি ("+(zone==="out"?"ঢাকার বাইরে":"ঢাকার ভেতরে")+"): "+D+" টাকা\nমোট: "+o.total+" টাকা (ক্যাশ অন ডেলিভারি)\nনাম: "+n+"\nমোবাইল: "+p+"\nঠিকানা: "+a)):"";
  if(!ok&&!wa){btn.disabled=false;btn.textContent="আবার চেষ্টা করুন";toast("অর্ডার পাঠানো যায়নি, একটু পরে আবার চেষ্টা করুন");return}
  ls.set("nd_last",id);CART=[];cartSave();
