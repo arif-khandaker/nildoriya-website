@@ -25,7 +25,7 @@ SHELL='''<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="
 <main id="app">{noscript}</main>
 <footer><div class="wrap fx">
 <div class="f1"><span class="fl"><img src="/logo-wide.png" alt="নীল দরিয়া"></span><p>বাংলা বইয়ের ঘাট। আরিফ খন্দকারের সব বই এক জায়গায় — বই বাছুন, এক ক্লিকে অর্ডার করুন, হাতে পেয়ে টাকা দিন।</p></div>
-<div class="fc"><h4>বই</h4><a href="/books/">সব বই</a><a href="/#author">লেখক পরিচিতি</a></div>
+<div class="fc"><h4>বই</h4><a href="/books/">সব বই</a><a href="/author/">লেখক পরিচিতি</a></div>
 <div class="fc"><h4>নীল দরিয়া</h4><a href="/#how">কীভাবে অর্ডার করবেন</a><a href="/track/">অর্ডার ট্র্যাক</a><a href="https://arifkhandaker.com/" rel="noopener">লেখকের সাইট</a></div>
 <div class="fc"><h4>যোগাযোগ</h4><a href="tel:+8801823818887">📞 ০১৮২৩৮১৮৮৮৭</a><a href="https://wa.me/8801823818887" rel="noopener">💬 হোয়াটসঅ্যাপ</a><a href="https://nildoriya.com/">🌐 nildoriya.com</a></div>
 <div class="fq"><img src="/qr.svg" width="104" height="104" alt="নীল দরিয়ার QR কোড"><div><b>ফোন স্ক্যান করুন</b><small>ক্যামেরা ধরলেই সরাসরি nildoriya.com</small><button type="button" id="fi">আমাকে ইনস্টল করুন</button></div></div>
@@ -33,7 +33,7 @@ SHELL='''<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="
 <nav class="bnav"><a href="/" data-t="home"><b>⌂</b>হোম</a><a href="/books/" data-t="books"><b>▤</b>সব বই</a><a href="#" id="bn-bag"><b>🛍</b>ব্যাগ</a><a href="/track/" data-t="track"><b>🚚</b>ট্র্যাক</a></nav>
 <div class="inst" id="inst"><img src="/logo-icon.png" alt=""><div><b>ইনস্টল করুন</b><small>ফোনের হোম স্ক্রিনে নীল দরিয়া</small></div><span class="tm"></span></div>
 <div class="ov" id="ov"></div><div class="sheet" id="sheet"></div><div class="rd" id="rd"></div><div class="toast" id="toast"></div>
-<link rel="stylesheet" href="/style.css?v=7"><script src="/config.js?v=6"></script><script src="/app.js?v=7"></script></body></html>'''
+<link rel="stylesheet" href="/style.css?v=8"><script src="/config.js?v=6"></script><script src="/app.js?v=8"></script></body></html>'''
 def write(path,**k):
     d=os.path.join(ROOT,path.strip('/'));os.makedirs(d,exist_ok=True)
     k.setdefault('slug','');k.setdefault('ld','');k.setdefault('noscript','');k.setdefault('ogt','website');k.setdefault('img','/logo-wide.png')
@@ -46,6 +46,23 @@ write('/',title='নীল দরিয়া — আরিফ খন্দক�
       noscript='<div class="wrap"><h1>নীল দরিয়া</h1><p>'+e(home_desc)+'</p><p><a href="/books/">সব বই দেখুন</a></p></div>')
 write('/books/',title='সব বই — আরিফ খন্দকার | নীল দরিয়া',desc='আরিফ খন্দকারের '+bn(len(BOOKS))+'টি বই: থ্রিলার, উপন্যাস, কবিতা। নতুন বই আগে।',page='books',
       noscript='<div class="wrap"><h1>আরিফ খন্দকারের বই</h1><ul>'+''.join('<li><a href="/b/%s/">%s</a></li>'%(b['slug'],e(b['title'])) for b in BOOKS)+'</ul></div>')
+AUTHOR_BODY='''<article class="ap"><section class="ah sea"><div class="ph"><img src="/author.jpg" alt="লেখক আরিফ খন্দকার" width="900" height="1203"></div>
+<div class="ai"><small>লেখক · গল্পকার</small><h1>আরিফ খন্দকার</h1><p class="tg">“মানুষ আসলে গল্পেরই সন্তান।”</p>
+<div class="st"><div class="big"><b>৬২</b><span>প্রকাশিত বই</span></div><div class="mini"><span>জন্ম</span><b>২৩ আগস্ট</b><em>নরসিংদী শহর</em></div></div></div></section>
+<section class="ab"><p class="lead">জন্মস্থান নরসিংদী হলেও আরিফ খন্দকারের প্রকৃত ঠিকানা গল্পের ভেতর। শব্দ, কল্পনা আর মানুষের বিচিত্র জীবনযাপনের মধ্যেই তিনি খুঁজে পান নিজের পৃথিবী।</p>
+<p>তিনি বিশ্বাস করেন, মানুষ আসলে গল্পেরই সন্তান। গল্পের ভেতর দিয়েই মানুষ নিজেকে চেনে, অন্যকে বোঝে, কখনো ভালোবাসে, কখনো হারিয়ে যায়। গল্প শোনে বলেই মানুষ তার একাকিত্ব ভুলতে পারে, গল্প বলে বলেই বেঁচে থাকার নতুন অর্থ খুঁজে পায়। সেই বিশ্বাস থেকেই তাঁর নিরন্তর পথচলা লেখালেখির জগতে।</p>
+<h2>মানুষের খোঁজে</h2>
+<p>তাঁর লেখালেখির কোনো নির্দিষ্ট ঘরানা নেই। গল্প, কবিতা, উপন্যাস, সায়েন্স ফিকশন কিংবা থ্রিলার—প্রতিটি মাধ্যমেই তিনি মূলত অনুসন্ধান করেন মানুষকে। মানুষের ভেতরে লুকিয়ে থাকা নীরবতা, গোপন ক্ষত, অপ্রকাশিত প্রেম, ভয়, আকাঙ্ক্ষা, স্বপ্ন এবং জীবনের অনিবার্য দ্বন্দ্ব তাঁর লেখার অন্যতম অনুষঙ্গ।</p>
+<blockquote>তাঁর কাছে প্রতিটি মানুষই একেকটি অসমাপ্ত উপন্যাস, প্রতিটি জীবনই একেকটি অজানা গল্প।</blockquote>
+<p>আরিফ খন্দকারের লেখায় আনন্দ আছে, কিন্তু সেই আনন্দেরও নিজস্ব বিষাদ রয়েছে। দুঃখ আছে, তবে তা কখনো একরৈখিক নয়। তাঁর চরিত্ররা ভালোবাসে, অভিমান করে, স্বপ্ন দেখে, ভুল করে, কখনো ঘুরে দাঁড়ায়, আবার কখনো সমস্ত কোলাহলের আড়ালে নিঃশব্দে ভেঙে পড়ে। তারা কল্পনার মানুষ হয়েও শেষ পর্যন্ত হয়ে ওঠে আমাদেরই চেনা মানুষ। কারণ তিনি বিশ্বাস করেন, সাহিত্যের সবচেয়ে বড় কাজ মানুষকে বিস্মিত করা নয়, মানুষকে তার নিজের মুখোমুখি দাঁড় করানো।</p>
+<h2>৬২টি পৃথিবী</h2>
+<p>এ পর্যন্ত তাঁর প্রকাশিত বইয়ের সংখ্যা ৬২। সংখ্যাটি তাঁর দীর্ঘ সাহিত্যযাত্রার একটি পরিসংখ্যান মাত্র। এর চেয়ে অনেক বেশি গুরুত্বপূর্ণ প্রতিটি বইয়ের ভেতরে বেঁচে থাকা আলাদা আলাদা পৃথিবী, অসংখ্য চরিত্র এবং পাঠকের সঙ্গে ভাগ করে নেওয়া একেকটি অনুভব।</p>
+<p>তিনি মনে করেন, গল্প কখনো সত্যিকার অর্থে শেষ হয় না। একটি গল্পের শেষ পৃষ্ঠা বন্ধ হওয়ার পরও তার রেশ থেকে যায় পাঠকের মনে, কখনো দীর্ঘকাল, কখনো আজীবন। মানুষ একদিন হারিয়ে যায়, সময় বদলে যায়, পৃথিবীর কত পরিচিত দৃশ্য অচেনা হয়ে ওঠে; অথচ গল্প থেকে যায়। হয়তো মানুষ ও গল্পের মধ্যে পার্থক্য কেবল এখানেই।</p>
+<blockquote class="end">যতদিন মানুষ থাকবে, ততদিন গল্প থাকবে। আর যতদিন গল্প থাকবে, ততদিন তিনি গল্প বলে যেতে চান।</blockquote>
+<p>আরিফ খন্দকার এখনো গল্পের সেই অন্তহীন পথের একজন যাত্রী। তাঁর কাছে লেখালেখি কেবল পেশা কিংবা সৃজনশীলতার চর্চা নয়, বরং পৃথিবীর সঙ্গে যুক্ত থাকার এক নিজস্ব উপায়।</p>
+<div class="cta"><a class="btn" href="/books/">তাঁর বইগুলো দেখুন ›</a></div></section></article>'''
+AUTHOR_LD=json.dumps({"@context":"https://schema.org","@type":"Person","name":"আরিফ খন্দকার","alternateName":"Arif Khandaker","jobTitle":"লেখক","birthPlace":"নরসিংদী, বাংলাদেশ","url":"https://arifkhandaker.com/","image":"https://nildoriya.com/author.jpg"},ensure_ascii=False)
+write('/author/',title='লেখক পরিচিতি — আরিফ খন্দকার | নীল দরিয়া',desc='আরিফ খন্দকার: নরসিংদীর গল্পকার, ৬২টি প্রকাশিত বইয়ের লেখক। গল্প, উপন্যাস, থ্রিলার, সায়েন্স ফিকশন ও কবিতায় মানুষের খোঁজ। তাঁর সব বই নীল দরিয়ায়।',page='author',ogt='profile',img='/author.jpg',ld='<script type="application/ld+json">'+AUTHOR_LD+'</script>',noscript=AUTHOR_BODY)
 write('/track/',title='অর্ডার ট্র্যাক | নীল দরিয়া',desc='অর্ডার নম্বর দিয়ে আপনার বইয়ের অবস্থা দেখুন।',page='track',noidx=True)
 for b in BOOKS:
     d=b['hook']+' দাম '+bn(b['price'])+' টাকা। লেখকের অটোগ্রাফ ও নিজ হাতে লেখা চিঠিসহ।'
@@ -58,7 +75,7 @@ for b in BOOKS:
           ld='\n<script type="application/ld+json">'+json.dumps(ld,ensure_ascii=False)+'</script>',
           noscript='<div class="wrap"><h1>%s</h1><p>লেখক: আরিফ খন্দকার · %s</p><p>%s</p><p>দাম: %s টাকা</p></div>'%(e(b['title']),e(b['genre']),e(b['hook']),bn(b['price'])))
 open(os.path.join(ROOT,'404.html'),'w',encoding='utf-8').write('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>পাতাটি পাওয়া যায়নি | নীল দরিয়া</title><body style="font-family:sans-serif;text-align:center;padding:60px;color:#0b2559"><h1>পাতাটি পাওয়া যায়নি</h1><p><a href="/">নীল দরিয়ার হোমে ফিরুন</a></p>')
-urls=['/','/books/']+['/b/%s/'%b['slug'] for b in BOOKS]
+urls=['/','/books/','/author/']+['/b/%s/'%b['slug'] for b in BOOKS]
 open(os.path.join(ROOT,'sitemap.xml'),'w',encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join('<url><loc>https://nildoriya.com%s</loc><lastmod>%s</lastmod></url>\n'%(u,TODAY) for u in urls)+'</urlset>\n')
 open(os.path.join(ROOT,'robots.txt'),'w',encoding='utf-8').write('User-agent: *\nAllow: /\n\nSitemap: https://nildoriya.com/sitemap.xml\n')
-print('pages:',3+len(BOOKS),'sitemap urls:',len(urls))
+print('pages:',4+len(BOOKS),'sitemap urls:',len(urls))
