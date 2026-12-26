@@ -126,5 +126,5 @@ var ip=null;window.addEventListener("beforeinstallprompt",function(e){e.preventD
 setTimeout(function(){$("#inst").classList.add("off")},(+(location.search.match(/inst=(\d+)/)||[0,10])[1])*1000);
 $("#inst").addEventListener("click",function(){if(ip){ip.prompt();ip=null}});
 var fi=$("#fi");if(fi)fi.addEventListener("click",function(){if(ip){ip.prompt();ip=null}else toast("ফোনের ব্রাউজার মেনু → ‘হোম স্ক্রিনে যোগ করুন’")});
-fetch("/books.json").then(function(r){return r.json()}).then(function(d){BOOKS=d.map(function(b){b.cover="/"+b.cover;return b});CART=ls.get("nd_cart",[]).filter(function(c){return by(c.s)});cartSave();route();window.__ready=true});
+fetch("/books.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(d){BOOKS=d.map(function(b){b.cover="/"+b.cover;return b});CART=ls.get("nd_cart",[]).filter(function(c){return by(c.s)});cartSave();route();window.__ready=true});
 })();
