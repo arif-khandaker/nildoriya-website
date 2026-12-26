@@ -25,8 +25,8 @@ function home(){
  +'<section class="sec"><h2>নতুন বই <a href="/books/">সব দেখুন ›</a></h2><div class="grid">'+nw.map(card).join("")+'</div></section>'
  +'<div class="band"><h3>বইয়ের সাথে যা যা পাবেন</h3><ul><li>লেখকের অটোগ্রাফ</li><li>লেখকের নিজ হাতে লেখা চিঠি</li><li>সুন্দর প্যাকেজিং, দেশজুড়ে ডেলিভারি</li></ul></div>'
  +'<section class="sec"><h2>সব বই <a href="/books/">সবগুলো ›</a></h2><div class="grid">'+S.filter(function(b){return !isNew(b)}).slice(0,10).map(card).join("")+'</div><div style="text-align:center;margin-top:14px"><a class="btn navy" href="/books/">আরিফ খন্দকারের ৪৬টি বই দেখুন</a></div></section>'
- +'<section class="sec"><h2>অর্ডার করা কত সহজ</h2><div class="steps"><div><i>১</i><span><b>বই বাছুন</b><br>ছবি দেখে পছন্দের বইয়ে চাপুন</span></div><div><i>২</i><span><b>নাম, মোবাইল, ঠিকানা</b><br>একবারই লিখুন, ফোনে মনে থাকবে</span></div><div><i>৩</i><span><b>হাতে পেয়ে টাকা দিন</b><br>কুরিয়ার ঘরে পৌঁছে দেবে</span></div></div></section></div>';
- nav("home")}
+ +'<section class="sec" id="how"><h2>অর্ডার করা কত সহজ</h2><div class="steps"><div><i>১</i><span><b>বই বাছুন</b><br>ছবি দেখে পছন্দের বইয়ে চাপুন</span></div><div><i>২</i><span><b>নাম, মোবাইল, ঠিকানা</b><br>একবারই লিখুন, ফোনে মনে থাকবে</span></div><div><i>৩</i><span><b>হাতে পেয়ে টাকা দিন</b><br>কুরিয়ার ঘরে পৌঁছে দেবে</span></div></div></section><section class="sec" id="author"><h2>লেখক পরিচিতি</h2><div class="auth"><div><b>আরিফ খন্দকার</b><p>বাংলা ভাষার লেখক। থ্রিলার, রোমান্টিক উপন্যাস, ঐতিহাসিক ও সায়েন্স ফিকশন, কাব্যগ্রন্থ — এখানে তাঁর ৪৬টি বই এক জায়গায়। প্রতিটি বই আসে লেখকের অটোগ্রাফ ও নিজ হাতে লেখা চিঠিসহ।</p><a class="lk" href="https://arifkhandaker.com/" rel="noopener">লেখকের নিজের সাইট ›</a></div></div></section></div>';
+ nav("home");if(location.hash.length>1){var hh=document.getElementById(location.hash.slice(1));if(hh)setTimeout(function(){hh.scrollIntoView()},60)}}
 function shop(){
  var g=decodeURIComponent((location.search.split("g=")[1]||"").split("&")[0]);
  var gs=["সব"].concat(Array.from(new Set(BOOKS.map(function(b){return b.genre.replace(/ উপন্যাস$/,"")}))));
@@ -124,5 +124,6 @@ document.addEventListener("click",function(e){var t=e.target;
 var ip=null;window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();ip=e});
 setTimeout(function(){$("#inst").classList.add("off")},(+(location.search.match(/inst=(\d+)/)||[0,10])[1])*1000);
 $("#inst").addEventListener("click",function(){if(ip){ip.prompt();ip=null}});
+var fi=$("#fi");if(fi)fi.addEventListener("click",function(){if(ip){ip.prompt();ip=null}else toast("ফোনের ব্রাউজার মেনু → ‘হোম স্ক্রিনে যোগ করুন’")});
 fetch("/books.json").then(function(r){return r.json()}).then(function(d){BOOKS=d.map(function(b){b.cover="/"+b.cover;return b});CART=ls.get("nd_cart",[]).filter(function(c){return by(c.s)});cartSave();route();window.__ready=true});
 })();
