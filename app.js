@@ -2,6 +2,7 @@
 "use strict";
 var BN="০১২৩৪৫৬৭৮৯",bn=function(s){return String(s).replace(/\d/g,function(d){return BN[d]})};
 var tk=function(n){return "৳"+bn(Number(n).toLocaleString("en-US"))};
+var pr=function(b){return b.price?tk(b.price):""};
 var $=function(s,r){return (r||document).querySelector(s)};
 var DELIV_IN=40,DELIV_OUT=75; // ঢাকার ভেতরে ৪০, বাইরে ৭৫ — অর্ডারের সময় দিতে হয় না, বই হাতে পেয়ে দেওয়া
 var dv=function(z){return z==="out"?DELIV_OUT:DELIV_IN};
@@ -15,7 +16,7 @@ function sortBooks(a){return a.slice().sort(function(x,y){
  if(x.price!==y.price)return y.price-x.price;
  return y.year-x.year;});}
 function tag(b){return b.out?'<span class="tag out">স্টক শেষ</span>':b.pre?'<span class="tag pre">প্রি-অর্ডার</span>':isNew(b)?'<span class="tag">নতুন</span>':''}
-function card(b){return '<div class="card'+(b.out?' is-out':'')+'"><a class="im" href="/b/'+b.slug+'/">'+tag(b)+'<img loading="lazy" src="'+b.cover+'" alt="'+b.title+'"></a><div class="bd"><h3><a href="/b/'+b.slug+'/">'+b.title+'</a></h3><div class="g">আরিফ খন্দকার · '+b.genre+'</div><div class="pr">'+tk(b.price)+'</div><div class="acts"><button class="btn gold" data-one="'+b.slug+'">'+(b.out?'স্টক শেষ':b.pre?'প্রি-অর্ডার':'এক ক্লিকে অর্ডার')+'</button><button class="btn sq" data-add="'+b.slug+'" aria-label="ব্যাগে রাখুন"'+(b.out?' disabled':'')+'>＋</button></div></div></div>'}
+function card(b){return '<div class="card'+(b.out?' is-out':'')+'"><a class="im" href="/b/'+b.slug+'/">'+tag(b)+'<img loading="lazy" src="'+b.cover+'" alt="'+b.title+'"></a><div class="bd"><h3><a href="/b/'+b.slug+'/">'+b.title+'</a></h3><div class="g">আরিফ খন্দকার · '+b.genre+'</div><div class="pr">'+pr(b)+'</div><div class="acts"><button class="btn gold" data-one="'+b.slug+'">'+(b.out?'স্টক শেষ':b.pre?'প্রি-অর্ডার':'এক ক্লিকে অর্ডার')+'</button><button class="btn sq" data-add="'+b.slug+'" aria-label="ব্যাগে রাখুন"'+(b.out?' disabled':'')+'>＋</button></div></div></div>'}
 var by=function(s){return BOOKS.filter(function(b){return b.slug===s})[0]};
 /* ---------- pages ---------- */
 function home(){
@@ -39,14 +40,14 @@ function detail(slug){
  var b=by(slug);if(!b){location.href="/";return}
  var sim=sortBooks(BOOKS).filter(function(x){return x.slug!==slug&&x.genre===b.genre&&!x.out}).slice(0,5);
  app.innerHTML='<div class="wrap"><div class="crumb"><a href="/">হোম</a> › <a href="/books/">সব বই</a> › '+b.title+'</div><div class="bk"><div class="cv">'+tag(b)+'<img src="'+b.cover+'" alt="'+b.title+'"></div><div>'
- +'<h1>'+b.title+'</h1><div class="meta">লেখক: <b>আরিফ খন্দকার</b> · '+b.genre+'</div><div class="big">'+tk(b.price)+'</div>'
+ +'<h1>'+b.title+'</h1><div class="meta">লেখক: <b>আরিফ খন্দকার</b> · '+b.genre+'</div><div class="big">'+pr(b)+'</div>'
  +'<div style="display:flex;gap:8px;margin:12px 0"><button class="btn gold" style="flex:1" data-one="'+b.slug+'"'+(b.out?' disabled':'')+'>⚡ '+(b.out?'স্টক শেষ':b.pre?'এক ক্লিকে প্রি-অর্ডার':'এক ক্লিকে অর্ডার')+'</button>'+(b.out?'':'<button class="btn line" style="color:var(--navy)" data-add="'+b.slug+'">ব্যাগে রাখুন</button>')+'</div>'
  +(b.sample?'<button class="btn navy block" data-read="'+b.slug+'">📖 একটু পড়ে দেখুন</button>':'')
  +'<div class="gift"><div><span class="e">🖋️</span><span><b>লেখকের অটোগ্রাফ</b>বইয়ের ভেতরে লেখকের নিজ হাতের স্বাক্ষর</span></div><div><span class="e">✉️</span><span><b>লেখকের নিজ হাতে লেখা চিঠি</b>লেখকের হাতে লেখা, বইয়ের সাথে উপহার</span></div></div>'
  +'<p class="hook">'+b.hook+'</p>'
  +'<div class="facts"><div><small>ধরন</small>'+b.genre+'</div><div><small>প্রকাশ</small>'+(b.yearTxt||"—")+'</div>'+(b.pages?'<div><small>পৃষ্ঠা</small>'+bn(b.pages)+'</div>':'')+'<div><small>ডেলিভারি চার্জ</small>ঢাকায় '+tk(DELIV_IN)+', ঢাকার বাইরে '+tk(DELIV_OUT)+'</div></div></div></div>'
  +(sim.length?'<section class="sec"><h2>এই ধরনের আরও বই</h2><div class="grid">'+sim.map(card).join("")+'</div></section>':'')+'</div>'
- +'<div class="sticky"><span class="p">'+tk(b.price)+'</span><button class="btn gold" data-one="'+b.slug+'"'+(b.out?' disabled':'')+'>⚡ '+(b.out?'স্টক শেষ':b.pre?'এক ক্লিকে প্রি-অর্ডার':'এক ক্লিকে অর্ডার')+'</button></div>';
+ +'<div class="sticky"><span class="p">'+pr(b)+'</span><button class="btn gold" data-one="'+b.slug+'"'+(b.out?' disabled':'')+'>⚡ '+(b.out?'স্টক শেষ':b.pre?'এক ক্লিকে প্রি-অর্ডার':'এক ক্লিকে অর্ডার')+'</button></div>';
  nav("books");document.title=b.title+" — নীল দরিয়া"}
 function track(){
  var q=ls.get("nd_last","");
@@ -71,7 +72,7 @@ function orderSheet(){
  var me=ls.get("nd_me",{name:"",phone:"",addr:""});me.zone=me.zone||"in";var D=dv(me.zone);
  var sub=CART.reduce(function(a,c){return a+by(c.s).price*c.q},0);
  openSheet('<h3>এক ক্লিকে অর্ডার <button class="x" data-close>✕</button></h3>'
- +CART.map(function(c){var b=by(c.s);return '<div class="li"><img src="'+b.cover+'" alt=""><div class="t">'+b.title+'<small>'+tk(b.price)+'</small></div><div class="qty"><button data-q="'+c.s+'" data-d="-1">−</button><b>'+bn(c.q)+'</b><button data-q="'+c.s+'" data-d="1">＋</button></div></div>'}).join("")
+ +CART.map(function(c){var b=by(c.s);return '<div class="li"><img src="'+b.cover+'" alt=""><div class="t">'+b.title+'<small>'+pr(b)+'</small></div><div class="qty"><button data-q="'+c.s+'" data-d="-1">−</button><b>'+bn(c.q)+'</b><button data-q="'+c.s+'" data-d="1">＋</button></div></div>'}).join("")
  +'<label>আপনার নাম</label><input class="f" id="on" value="'+me.name+'" placeholder="পাঠকের নাম">'
  +'<label>মোবাইল নম্বর</label><input class="f" id="op" inputmode="numeric" value="'+me.phone+'" placeholder="০১৭XX-XXXXXX">'
  +'<label>পুরো ঠিকানা</label><textarea class="f" id="oa" rows="2" placeholder="বাসা, রোড, এলাকা, জেলা">'+me.addr+'</textarea>'
@@ -103,7 +104,7 @@ function route(){var p=window.ND_PAGE||"home";$("#sug").className="sug";$("#rd")
 var q=$("#q"),sug=$("#sug");
 function suggest(){var v=q.value.trim();if(!v){sug.className="sug";return}
  var r=BOOKS.filter(function(b){return b.title.indexOf(v)>-1||b.genre.indexOf(v)>-1||"আরিফ খন্দকার".indexOf(v)>-1}).slice(0,5);
- sug.innerHTML=r.length?r.map(function(b){return '<a href="/b/'+b.slug+'/"><img src="'+b.cover+'" alt=""><span><b>'+b.title+'</b><small>'+tk(b.price)+' · '+b.genre+'</small></span></a>'}).join(""):'<a><span>"'+v+'" নামে কোনো বই পাইনি</span></a>';sug.className="sug on"}
+ sug.innerHTML=r.length?r.map(function(b){return '<a href="/b/'+b.slug+'/"><img src="'+b.cover+'" alt=""><span><b>'+b.title+'</b><small>'+pr(b)+' · '+b.genre+'</small></span></a>'}).join(""):'<a><span>"'+v+'" নামে কোনো বই পাইনি</span></a>';sug.className="sug on"}
 q.oninput=suggest;q.onfocus=suggest;
 $("#sf").onsubmit=function(e){e.preventDefault();var v=q.value.trim();if(!v)return;var r=BOOKS.filter(function(b){return b.title.indexOf(v)>-1});sug.className="sug";if(r.length===1)location.href="/b/"+r[0].slug+"/";else location.href="/books/"};
 document.addEventListener("click",function(e){var t=e.target;

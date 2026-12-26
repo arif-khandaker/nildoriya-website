@@ -65,7 +65,7 @@ AUTHOR_LD=json.dumps({"@context":"https://schema.org","@type":"Person","name":"�
 write('/author/',title='লেখক পরিচিতি — আরিফ খন্দকার | নীল দরিয়া',desc='আরিফ খন্দকার: নরসিংদীর গল্পকার, ৬২টি প্রকাশিত বইয়ের লেখক। গল্প, উপন্যাস, থ্রিলার, সায়েন্স ফিকশন ও কবিতায় মানুষের খোঁজ। তাঁর সব বই নীল দরিয়ায়।',page='author',ogt='profile',img='/author.jpg',ld='<script type="application/ld+json">'+AUTHOR_LD+'</script>',noscript=AUTHOR_BODY)
 write('/track/',title='অর্ডার ট্র্যাক | নীল দরিয়া',desc='অর্ডার নম্বর দিয়ে আপনার বইয়ের অবস্থা দেখুন।',page='track',noidx=True)
 for b in BOOKS:
-    d=b['hook']+' দাম '+bn(b['price'])+' টাকা। লেখকের অটোগ্রাফ ও নিজ হাতে লেখা চিঠিসহ।'
+    d=b['hook']+((' দাম '+bn(b['price'])+' টাকা। লেখকের অটোগ্রাফ ও নিজ হাতে লেখা চিঠিসহ।') if b['price'] else '')
     ld={"@context":"https://schema.org","@type":"Book","name":b['title'],"author":{"@type":"Person","name":"আরিফ খন্দকার"},"genre":b['genre'],"inLanguage":"bn","image":"https://nildoriya.com/"+b['cover'],"description":b['hook'],
         "url":"https://nildoriya.com/b/%s/"%b['slug'],
         "offers":{"@type":"Offer","price":b['price'],"priceCurrency":"BDT","availability":"https://schema.org/"+("OutOfStock" if b['out'] else "PreOrder" if b['pre'] else "InStock"),"url":"https://nildoriya.com/b/%s/"%b['slug']}}
@@ -73,7 +73,7 @@ for b in BOOKS:
     ld={k:v for k,v in ld.items() if v}
     write('/b/%s/'%b['slug'],title='%s — আরিফ খন্দকার | নীল দরিয়া'%b['title'],desc=d,page='book',slug=b['slug'],ogt='book',img='/'+b['cover'],
           ld='\n<script type="application/ld+json">'+json.dumps(ld,ensure_ascii=False)+'</script>',
-          noscript='<div class="wrap"><h1>%s</h1><p>লেখক: আরিফ খন্দকার · %s</p><p>%s</p><p>দাম: %s টাকা</p></div>'%(e(b['title']),e(b['genre']),e(b['hook']),bn(b['price'])))
+          noscript='<div class="wrap"><h1>%s</h1><p>লেখক: আরিফ খন্দকার · %s</p><p>%s</p>%s</div>'%(e(b['title']),e(b['genre']),e(b['hook']),('<p>দাম: %s টাকা</p>'%bn(b['price'])) if b['price'] else '<p>স্টক শেষ</p>'))
 open(os.path.join(ROOT,'404.html'),'w',encoding='utf-8').write('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>পাতাটি পাওয়া যায়নি | নীল দরিয়া</title><body style="font-family:sans-serif;text-align:center;padding:60px;color:#0b2559"><h1>পাতাটি পাওয়া যায়নি</h1><p><a href="/">নীল দরিয়ার হোমে ফিরুন</a></p>')
 urls=['/','/books/','/author/']+['/b/%s/'%b['slug'] for b in BOOKS]
 open(os.path.join(ROOT,'sitemap.xml'),'w',encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join('<url><loc>https://nildoriya.com%s</loc><lastmod>%s</lastmod></url>\n'%(u,TODAY) for u in urls)+'</urlset>\n')
