@@ -26,7 +26,7 @@ SHELL='''<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="
 <nav class="bnav"><a href="/" data-t="home"><b>⌂</b>হোম</a><a href="/books/" data-t="books"><b>▤</b>সব বই</a><a href="#" id="bn-bag"><b>🛍</b>ব্যাগ</a><a href="/track/" data-t="track"><b>🚚</b>ট্র্যাক</a></nav>
 <div class="inst" id="inst"><img src="/logo-icon.png" alt=""><div><b>ইনস্টল করুন</b><small>ফোনের হোম স্ক্রিনে নীল দরিয়া</small></div><span class="tm"></span></div>
 <div class="ov" id="ov"></div><div class="sheet" id="sheet"></div><div class="rd" id="rd"></div><div class="toast" id="toast"></div>
-<link rel="stylesheet" href="/style.css"><script src="/config.js?v=3"></script><script src="/app.js?v=3"></script></body></html>'''
+<link rel="stylesheet" href="/style.css"><script src="/config.js?v=4"></script><script src="/app.js?v=4"></script></body></html>'''
 def write(path,**k):
     d=os.path.join(ROOT,path.strip('/'));os.makedirs(d,exist_ok=True)
     k.setdefault('slug','');k.setdefault('ld','');k.setdefault('noscript','');k.setdefault('ogt','website');k.setdefault('img','/logo-wide.png')
