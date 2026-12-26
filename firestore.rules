@@ -1,0 +1,28 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/admins/$(request.auth.token.email));
+    }
+    match /admins/{email} {
+      allow read: if request.auth != null && request.auth.token.email == email;
+      allow write: if false;
+    }
+    match /orders/{id} {
+      // যে কেউ নতুন অর্ডার দিতে পারে (বৈধ আকারে), কিন্তু শুধু অ্যাডমিন সব অর্ডার দেখতে ও অবস্থা বদলাতে পারে।
+      allow create: if id.matches('ND-[0-9]{6}-[0-9A-Z]{4}')
+        && request.resource.data.keys().hasOnly(['id','name','phone','addr','items','sub','delivery','total','st','createdAt'])
+        && request.resource.data.st == 0
+        && request.resource.data.name is string && request.resource.data.name.size() < 100
+        && request.resource.data.phone.matches('01[0-9]{9}')
+        && request.resource.data.addr is string && request.resource.data.addr.size() < 400
+        && request.resource.data.items is list && request.resource.data.items.size() <= 20;
+      // অর্ডার নম্বর জানা থাকলে অবস্থা দেখা যায় (ট্র্যাক পাতা); তালিকা শুধু অ্যাডমিন।
+      allow get: if true;
+      allow list: if isAdmin();
+      allow update: if isAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['st']);
+      allow delete: if false;
+    }
+  }
+}
