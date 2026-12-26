@@ -15,6 +15,6 @@ window.ND_CONFIG = {
   },
   ntfy: "nd-a1b54a8d8420ccd2ba33",
   form: { id: "1FAIpQLSf0-SKj-atVrMUNDH6zUwF5tTs_NQlCbo7z8Bmu4n2fl48iGg", entry: "entry.1051039310" },
-  fbPixel: "",
+  fbPixel: "2185948156141159",
   whatsapp: "8801823818887"
 };
