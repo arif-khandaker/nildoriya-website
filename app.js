@@ -31,12 +31,11 @@ function home(){
 function shop(){
  var g=decodeURIComponent((location.search.split("g=")[1]||"").split("&")[0]);
  var gs=["সব"].concat(Array.from(new Set(BOOKS.map(function(b){return b.genre.replace(/ উপন্যাস$/,"")}))));
- var S=sortBooks(BOOKS).filter(function(b){return !g||g==="সব"||b.genre.indexOf(g)===0});
- app.innerHTML='<div class="wrap"><section class="sec"><h2>সব বই <small style="font:500 13px S;color:var(--mute)">('+bn(S.length)+'টি)</small></h2>'
- +'<div class="chips">'+gs.slice(0,7).map(function(x){return '<a class="chip'+((g||"সব")===x?' on':'')+'" href="/books/?g='+encodeURIComponent(x)+'">'+x+'</a>'}).join("")+'</div>'
- +'<p class="fine" style="text-align:left;margin:-2px 0 10px">সাজানো: নতুন বই আগে → বেশি দাম থেকে কম দাম → স্টক শেষ সবার শেষে</p>'
- +'<div class="grid">'+S.map(card).join("")+'</div></section><div id="ebx"></div></div>';nav("books");
- if(!g||g==="সব")fetch("/ebooks.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(E){
+ var S=sortBooks(BOOKS).filter(function(b){return g!=="ই-বুক"&&(!g||g==="সব"||b.genre.indexOf(g)===0)});
+ app.innerHTML='<div class="wrap"><section class="sec"><h2>'+(g==="ই-বুক"?'ই-বুক':'সব বই <small style="font:500 13px S;color:var(--mute)">('+bn(S.length)+'টি)</small>')+'</h2>'
+ +'<div class="chips">'+gs.slice(0,7).concat(["ই-বুক"]).map(function(x){return '<a class="chip'+((g||"সব")===x?' on':'')+(x==="ই-বুক"?' ebchip':'')+'" href="/books/?g='+encodeURIComponent(x)+'">'+x+'</a>'}).join("")+'</div>'
+ +(g==="ই-বুক"?'':'<p class="fine" style="text-align:left;margin:-2px 0 10px">সাজানো: নতুন বই আগে → বেশি দাম থেকে কম দাম → স্টক শেষ সবার শেষে</p><div class="grid">'+S.map(card).join("")+'</div>')+'</section><div id="ebx"></div></div>';nav("books");
+ if(!g||g==="সব"||g==="ই-বুক")fetch("/ebooks.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(E){
   var el=$("#ebx");if(!el||!E.length)return;
   el.innerHTML='<section class="ebs" id="ebooks"><div class="ebh"><span class="ebi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="6" y="2.5" width="12" height="19" rx="2.4"/><path d="M10 18.5h4" stroke-linecap="round"/></svg></span><div><h2>ই-বুক <small>ফোনেই পড়ুন</small></h2><p>ডেলিভারির অপেক্ষা নেই। যে ই-বুকে চাপবেন, সরাসরি <b>বই জংশন</b>-এর সেই বইয়ের পাতায় চলে যাবেন।</p></div></div><div class="grid ebg">'
   +E.map(function(e){return '<a class="ebc" href="'+e.url+'" target="_blank" rel="noopener" aria-label="'+e.title+' — কিনুন (বই জংশনে খুলবে)"><span class="ebim"><i class="ebt">ই-বুক</i><img loading="lazy" src="/'+e.cover+'" alt="'+e.title+'"></span><span class="ebb"><b>'+e.title+'</b><small>আরিফ খন্দকার · '+e.genre+'</small><span class="ebp">'+(e.price?'<em>৳'+e.price+'</em>':'<em class="nf">দাম বই জংশনে</em>')+'<u>'+e.publisher+'</u></span><span class="ebgo">কিনুন ↗</span></span></a>'}).join("")
