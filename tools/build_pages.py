@@ -14,7 +14,7 @@ SHELL='''<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="
 <meta property="og:type" content="{ogt}"><meta property="og:site_name" content="নীল দরিয়া"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:image" content="https://nildoriya.com{img}"><meta property="og:url" content="https://nildoriya.com{path}">
 <meta name="theme-color" content="#0b2559"><link rel="icon" href="/logo-icon.png">{ld}
 <script>window.ND_PAGE="{page}";window.ND_BOOK="{slug}";</script></head><body>
-<div class="ann">🖋️ প্রতিটি বইয়ের সাথে <b>লেখকের অটোগ্রাফ</b> ও <b>নিজ হাতে লেখা দুটো চিঠি</b></div>
+<div class="ann">🖋️ প্রতিটি বইয়ের সাথে <b>লেখকের অটোগ্রাফ</b> ও <b>নিজ হাতে লেখা চিঠি</b></div>
 <header class="hd"><div class="row">
  <a class="brand" href="/"><img src="/logo-icon.png" alt=""><span>নীল দরিয়া</span></a>
  <nav class="nav"><a href="/">হোম</a><a href="/books/">সব বই</a><a href="/track/">অর্ডার ট্র্যাক</a></nav>
@@ -26,7 +26,7 @@ SHELL='''<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="
 <nav class="bnav"><a href="/" data-t="home"><b>⌂</b>হোম</a><a href="/books/" data-t="books"><b>▤</b>সব বই</a><a href="#" id="bn-bag"><b>🛍</b>ব্যাগ</a><a href="/track/" data-t="track"><b>🚚</b>ট্র্যাক</a></nav>
 <div class="inst" id="inst"><img src="/logo-icon.png" alt=""><div><b>ইনস্টল করুন</b><small>ফোনের হোম স্ক্রিনে নীল দরিয়া</small></div><span class="tm"></span></div>
 <div class="ov" id="ov"></div><div class="sheet" id="sheet"></div><div class="rd" id="rd"></div><div class="toast" id="toast"></div>
-<link rel="stylesheet" href="/style.css"><script src="/config.js?v=5"></script><script src="/app.js?v=5"></script></body></html>'''
+<link rel="stylesheet" href="/style.css"><script src="/config.js?v=6"></script><script src="/app.js?v=6"></script></body></html>'''
 def write(path,**k):
     d=os.path.join(ROOT,path.strip('/'));os.makedirs(d,exist_ok=True)
     k.setdefault('slug','');k.setdefault('ld','');k.setdefault('noscript','');k.setdefault('ogt','website');k.setdefault('img','/logo-wide.png')
@@ -34,14 +34,14 @@ def write(path,**k):
     k['path']=path if path.endswith('/') else path+'/'
     out=SHELL.format(**k)
     open(os.path.join(d,'index.html'),'w',encoding='utf-8').write(out)
-home_desc='আরিফ খন্দকারের সব বই লেখকের অটোগ্রাফ ও নিজ হাতে লেখা দুটো চিঠিসহ। এক ক্লিকে অর্ডার, হাতে পেয়ে টাকা দিন।'
+home_desc='আরিফ খন্দকারের সব বই লেখকের অটোগ্রাফ ও নিজ হাতে লেখা চিঠিসহ। এক ক্লিকে অর্ডার, হাতে পেয়ে টাকা দিন।'
 write('/',title='নীল দরিয়া — আরিফ খন্দকারের বই, লেখকের অটোগ্রাফসহ',desc=home_desc,page='home',ogt='website',
       noscript='<div class="wrap"><h1>নীল দরিয়া</h1><p>'+e(home_desc)+'</p><p><a href="/books/">সব বই দেখুন</a></p></div>')
 write('/books/',title='সব বই — আরিফ খন্দকার | নীল দরিয়া',desc='আরিফ খন্দকারের '+bn(len(BOOKS))+'টি বই: থ্রিলার, উপন্যাস, কবিতা। নতুন বই আগে।',page='books',
       noscript='<div class="wrap"><h1>আরিফ খন্দকারের বই</h1><ul>'+''.join('<li><a href="/b/%s/">%s</a></li>'%(b['slug'],e(b['title'])) for b in BOOKS)+'</ul></div>')
 write('/track/',title='অর্ডার ট্র্যাক | নীল দরিয়া',desc='অর্ডার নম্বর দিয়ে আপনার বইয়ের অবস্থা দেখুন।',page='track')
 for b in BOOKS:
-    d=b['hook']+' দাম '+bn(b['price'])+' টাকা। লেখকের অটোগ্রাফ ও নিজ হাতে লেখা দুটো চিঠিসহ।'
+    d=b['hook']+' দাম '+bn(b['price'])+' টাকা। লেখকের অটোগ্রাফ ও নিজ হাতে লেখা চিঠিসহ।'
     ld={"@context":"https://schema.org","@type":"Book","name":b['title'],"author":{"@type":"Person","name":"আরিফ খন্দকার"},"genre":b['genre'],"inLanguage":"bn","image":"https://nildoriya.com/"+b['cover'],"description":b['hook'],
         "url":"https://nildoriya.com/b/%s/"%b['slug'],
         "offers":{"@type":"Offer","price":b['price'],"priceCurrency":"BDT","availability":"https://schema.org/"+("OutOfStock" if b['out'] else "PreOrder" if b['pre'] else "InStock"),"url":"https://nildoriya.com/b/%s/"%b['slug']}}
