@@ -132,11 +132,22 @@ async function place(){
  openSheet('<div class="ok"><div class="ck">✓</div><h3 style="justify-content:center">'+(ok?'অর্ডার পেয়ে গেছি!':'প্রায় হয়ে গেছে')+'</h3><div class="post">'+id+'</div><button type="button" class="cp" data-copy="'+id+'">অর্ডার নম্বর কপি করুন</button>'+(ok?'<p>'+n+', আমরা শীঘ্রই ফোন করে নিশ্চিত করব।<br>বই হাতে পেয়ে '+tk(o.total)+' দিন (বই + ডেলিভারি '+tk(D)+').</p>':'<p>অর্ডারটি আমাদের কাছে পাঠাতে নিচের বাটনে চাপুন (WhatsApp খুলবে)।</p><a class="btn gold block" href="'+wa+'" target="_blank" rel="noopener">WhatsApp-এ অর্ডার পাঠান</a>')+'<div class="sum"><div class="tot"><span>পেমেন্ট</span><span>ক্যাশ অন ডেলিভারি</span></div></div>'+(ok?'<a class="btn navy block" href="/track/">অর্ডারের অবস্থা দেখুন</a>'+(CFG.whatsapp?'<a class="btn wa block" style="margin-top:8px" href="https://wa.me/'+CFG.whatsapp+'?text='+encodeURIComponent("নীল দরিয়ায় আমার অর্ডার "+id+" নিয়ে একটা প্রশ্ন ছিল")+'" target="_blank" rel="noopener">💬 কিছু জানার থাকলে WhatsApp করুন</a>':'')+'<p class="fine">এই নম্বরটা সেভ বা স্ক্রিনশট করে রাখুন, অর্ডার ট্র্যাকে লাগবে।</p>':'')+'<button class="btn line block" style="margin-top:8px;color:var(--navy)" data-close>আরও বই দেখি</button></div>')}
 /* "একটু পড়ে দেখুন": প্রথমবার চাপলে পাঠকের ফাইল আনে, তারপর বইয়ের পাতা খোলে */
 var rdP=null;
-function loadReader(){if(rdP)return rdP;rdP=new Promise(function(ok,no){var l=document.createElement("link");l.rel="stylesheet";l.href="/reader.css?v=4";document.head.appendChild(l);var sc=document.createElement("script");sc.src="/reader.js?v=3";sc.onload=ok;sc.onerror=function(){rdP=null;no()};document.head.appendChild(sc)});return rdP}
+function loadReader(){if(rdP)return rdP;rdP=new Promise(function(ok,no){var l=document.createElement("link");l.rel="stylesheet";l.href="/reader.css?v=5";document.head.appendChild(l);var sc=document.createElement("script");sc.src="/reader.js?v=4";sc.onload=ok;sc.onerror=function(){rdP=null;no()};document.head.appendChild(sc)});return rdP}
 function openReader(slug){var b=by(slug);if(!b)return;toast("পাতা খুলছে…");loadReader().then(function(){var t=$("#toast");t.className="toast";window.ndReader.open(slug,{out:b.out,label:b.out?"স্টক শেষ":b.pre?"⚡ এক ক্লিকে প্রি-অর্ডার":"⚡ এক ক্লিকে অর্ডার"})},function(){toast("পাতা আনা যায়নি, একটু পরে আবার চেষ্টা করুন")})}
 function toast(m){var t=$("#toast");t.textContent=m;t.className="toast on";setTimeout(function(){t.className="toast"},2600)}
 function nav(t){document.body.className="";document.querySelectorAll(".bnav a[data-t]").forEach(function(a){a.classList.toggle("on",a.dataset.t===t)})}
-function route(){var p=window.ND_PAGE||"home";$("#sug").className="sug";$("#rd").className="rd";closeSheet();if(p==="book")detail(window.ND_BOOK);else if(p==="books")shop();else if(p==="genre")genre(window.ND_BOOK);else if(p==="track")track();else if(p==="author")nav("author");else home()}
+var RM=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+function fly(btn){try{if(RM||!btn.animate)return;var host=btn.closest(".card")||btn.closest(".bk");var im=host&&host.querySelector("img");var tg=document.getElementById("bagb");var vis=function(e){var r=e.getBoundingClientRect();return r.width>0&&r.height>0};
+ if(!im||!tg)return;if(!vis(tg))tg=document.getElementById("bn-bag");if(!tg||!vis(tg))return;
+ var s=im.getBoundingClientRect(),d=tg.getBoundingClientRect(),c=im.cloneNode();c.removeAttribute("loading");
+ c.style.cssText="position:fixed;z-index:99999;left:"+s.left+"px;top:"+s.top+"px;width:"+s.width+"px;height:"+s.height+"px;border-radius:6px;pointer-events:none;object-fit:cover;box-shadow:0 10px 24px rgba(0,0,0,.4)";
+ document.body.appendChild(c);
+ var dx=d.left+d.width/2-(s.left+s.width/2),dy=d.top+d.height/2-(s.top+s.height/2);
+ var an=c.animate([{transform:"translate(0,0) scale(1) rotate(0)",opacity:1},{transform:"translate("+dx*0.55+"px,"+(dy*0.55-70)+"px) scale(.5) rotate(-8deg)",opacity:1,offset:.55},{transform:"translate("+dx+"px,"+dy+"px) scale(.06) rotate(10deg)",opacity:.2}],{duration:750,easing:"cubic-bezier(.5,0,.75,.4)"});
+ an.onfinish=function(){c.remove();var bg=document.getElementById("bagn");if(bg&&bg.animate)bg.animate([{transform:"scale(1)"},{transform:"scale(1.6)"},{transform:"scale(1)"}],{duration:350});if(tg.animate)tg.animate([{transform:"rotate(0)"},{transform:"rotate(-14deg)"},{transform:"rotate(10deg)"},{transform:"rotate(0)"}],{duration:420})}}catch(e){}}
+var RV=null;function reveal(){if(RM||!("IntersectionObserver" in window))return;if(!RV)RV=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("rv-in");RV.unobserve(e.target)}})},{rootMargin:"0px 0px -6% 0px",threshold:.08});
+ Array.prototype.forEach.call(document.querySelectorAll(".card:not(.rv)"),function(el,i){el.classList.add("rv");el.style.transitionDelay=((i%2)*70)+"ms";RV.observe(el)})}
+function route(){var p=window.ND_PAGE||"home";$("#sug").className="sug";$("#rd").className="rd";closeSheet();if(p==="book")detail(window.ND_BOOK);else if(p==="books")shop();else if(p==="genre")genre(window.ND_BOOK);else if(p==="track")track();else if(p==="author")nav("author");else home();setTimeout(reveal,30)}
 /* ---------- search ---------- */
 var q=$("#q"),sug=$("#sug");
 function suggest(){var v=q.value.trim();if(!v){sug.className="sug";return}
@@ -148,7 +159,7 @@ document.addEventListener("keydown",function(e){var r=e.target.closest&&e.target
 document.addEventListener("click",function(e){var t=e.target;
  if(!t.closest(".search"))sug.className="sug";
  var o=t.closest("[data-one]");if(o&&!o.disabled){add(o.dataset.one,true);var rd=$("#rd");rd.className="rd";orderSheet();return}
- if(t.closest("[data-add]")){var a=t.closest("[data-add]");add(a.dataset.add);toast("ব্যাগে রাখা হয়েছে ✓");return}
+ if(t.closest("[data-add]")){var a=t.closest("[data-add]");add(a.dataset.add);fly(a);toast("ব্যাগে রাখা হয়েছে ✓");return}
  var r=t.closest("[data-read]");if(r){openReader(r.dataset.read);return}
  var up=t.closest("[data-up]");if(up){keep();add(up.dataset.up);orderSheet();return}
  var cpb=t.closest("[data-copy]");if(cpb){var tx=cpb.dataset.copy;(navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(tx):Promise.reject()).then(function(){toast("কপি হয়েছে ✓")},function(){toast("কপি করা যায়নি, হাতে লিখে রাখুন")});return}
