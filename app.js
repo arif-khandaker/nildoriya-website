@@ -31,6 +31,10 @@ function home(){
   +'<section class="sec"><h2>সব বই <a href="/books/">সবগুলো ›</a></h2><div class="grid">'+S.filter(function(b){return !isNew(b)}).slice(0,10).map(card).join("")+'</div><div style="text-align:center;margin-top:14px"><a class="btn navy" href="/books/">আরিফ খন্দকারের '+bn(BOOKS.length)+'টি বই দেখুন</a></div></section>'
  +'<section class="sec" id="how"><h2>অর্ডার করা কত সহজ</h2><div class="steps"><div><i>১</i><span><b>বই বাছুন</b><br>ছবি দেখে পছন্দের বইয়ে চাপুন</span></div><div><i>২</i><span><b>নাম, মোবাইল, ঠিকানা</b><br>একবারই লিখুন, ফোনে মনে থাকবে</span></div><div><i>৩</i><span><b>হাতে পেয়ে টাকা দিন</b><br>কুরিয়ার ঘরে পৌঁছে দেবে</span></div></div></section><section class="sec" id="author"><h2>লেখক পরিচিতি</h2><a class="auth" href="/author/"><img src="/author.jpg" alt="আরিফ খন্দকার" loading="lazy" width="96" height="128"><div><b>আরিফ খন্দকার</b><span class="n"><i>৬২</i> প্রকাশিত বই</span><p>“মানুষ আসলে গল্পেরই সন্তান।” নরসিংদীর এই গল্পকার মানুষের ভেতরের নীরবতা, ক্ষত আর স্বপ্নের খোঁজে লেখেন।</p><em>পুরো পরিচিতি পড়ুন ›</em></div></a></section></div>';
  nav("home");if(location.hash.length>1){var hh=document.getElementById(location.hash.slice(1));if(hh)setTimeout(function(){hh.scrollIntoView()},60)}}
+var GN={thriller:["থ্রিলার","রহস্য, অপরাধ আর টানটান উত্তেজনা। রাতে পড়তে শুরু করলে থামা কঠিন, এমন সব গল্প।",function(g){return g.indexOf("থ্রিলার")>-1}],romantic:["রোমান্টিক উপন্যাস","ভালোবাসা, অপেক্ষা আর বিরহ। বৃষ্টির দিনে পড়ার মতো নরম গল্প।",function(g){return g.indexOf("রোমান্টিক")===0}],novel:["উপন্যাস","গ্রাম-শহরের মানুষের সুখ-দুঃখ, সংগ্রাম আর স্বপ্নের গল্প।",function(g){return g==="উপন্যাস"}],poetry:["কাব্যগ্রন্থ","প্রেম, মেঘ আর বিষণ্ণ বিকেলের কবিতা।",function(g){return g==="কাব্যগ্রন্থ"}]};
+function genre(k){var d=GN[k];if(!d){location.href="/books/";return}
+ var S=sortBooks(BOOKS).filter(function(b){return d[2](b.genre)}),others=Object.keys(GN).filter(function(x){return x!==k});
+ app.innerHTML='<div class="wrap"><div class="crumb"><a href="/">হোম</a> › <a href="/books/">সব বই</a> › '+d[0]+'</div><section class="sec gh"><h1>'+d[0]+'</h1><p>'+d[1]+' <b>আরিফ খন্দকারের '+bn(S.length)+'টি বই</b>, প্রতিটা লেখকের অটোগ্রাফ ও নিজ হাতে লেখা চিঠিসহ।</p><div class="chips">'+others.map(function(x){return '<a class="chip" href="/genre/'+x+'/">'+GN[x][0]+'</a>'}).join("")+'<a class="chip" href="/books/">সব বই</a></div><div class="grid">'+S.map(card).join("")+'</div></section></div>';nav("books");document.title=d[0]+" — আরিফ খন্দকারের বই | নীল দরিয়া"}
 function shop(){
  var g=decodeURIComponent((location.search.split("g=")[1]||"").split("&")[0]);
  var gs=["সব"].concat(Array.from(new Set(BOOKS.map(function(b){return b.genre.replace(/ উপন্যাস$/,"")}))));
@@ -132,7 +136,7 @@ function loadReader(){if(rdP)return rdP;rdP=new Promise(function(ok,no){var l=do
 function openReader(slug){var b=by(slug);if(!b)return;toast("পাতা খুলছে…");loadReader().then(function(){var t=$("#toast");t.className="toast";window.ndReader.open(slug,{out:b.out,label:b.out?"স্টক শেষ":b.pre?"⚡ এক ক্লিকে প্রি-অর্ডার":"⚡ এক ক্লিকে অর্ডার"})},function(){toast("পাতা আনা যায়নি, একটু পরে আবার চেষ্টা করুন")})}
 function toast(m){var t=$("#toast");t.textContent=m;t.className="toast on";setTimeout(function(){t.className="toast"},2600)}
 function nav(t){document.body.className="";document.querySelectorAll(".bnav a[data-t]").forEach(function(a){a.classList.toggle("on",a.dataset.t===t)})}
-function route(){var p=window.ND_PAGE||"home";$("#sug").className="sug";$("#rd").className="rd";closeSheet();if(p==="book")detail(window.ND_BOOK);else if(p==="books")shop();else if(p==="track")track();else if(p==="author")nav("author");else home()}
+function route(){var p=window.ND_PAGE||"home";$("#sug").className="sug";$("#rd").className="rd";closeSheet();if(p==="book")detail(window.ND_BOOK);else if(p==="books")shop();else if(p==="genre")genre(window.ND_BOOK);else if(p==="track")track();else if(p==="author")nav("author");else home()}
 /* ---------- search ---------- */
 var q=$("#q"),sug=$("#sug");
 function suggest(){var v=q.value.trim();if(!v){sug.className="sug";return}
@@ -161,6 +165,6 @@ var ip=null,instT;window.addEventListener("beforeinstallprompt",function(e){e.pr
 function sessionStorageGet(k){try{return sessionStorage.getItem(k)}catch(e){return null}}
 $("#inst").addEventListener("click",function(e){if(e.target.closest(".ix")){clearTimeout(instT);$("#inst").classList.remove("on");try{sessionStorage.setItem("nd_inst","1")}catch(x){}return}if(ip){ip.prompt();ip=null}$("#inst").classList.remove("on")});
 var fi=$("#fi");if(fi)fi.addEventListener("click",function(){if(ip){ip.prompt();ip=null}else toast("ফোনের ব্রাউজার মেনু → ‘হোম স্ক্রিনে যোগ করুন’")});
-if(["home","books","book"].indexOf(window.ND_PAGE||"home")>-1){var sk='<div class="wrap"><div class="grid">';for(var i=0;i<6;i++)sk+='<div class="card sk"><div class="im"></div><div class="bd"><i></i><i class="s"></i></div></div>';app.innerHTML=sk+'</div></div>'}
+if(["home","books","book","genre"].indexOf(window.ND_PAGE||"home")>-1){var sk='<div class="wrap"><div class="grid">';for(var i=0;i<6;i++)sk+='<div class="card sk"><div class="im"></div><div class="bd"><i></i><i class="s"></i></div></div>';app.innerHTML=sk+'</div></div>'}
 fetch("/books.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(d){BOOKS=d.map(function(b){b.cover="/"+b.cover;return b});CART=ls.get("nd_cart",[]).filter(function(c){return by(c.s)});cartSave();route();window.__ready=true});
 })();
