@@ -355,3 +355,20 @@ body:has(.sticky) .inst.on{bottom:72px}
 .inst.on .ix{margin-left:auto}
 .inst .tm{left:0;right:0;bottom:0;border-radius:0}
 }
+/* ডেমো: ঢেউ-কিনারা, উদ্ধৃতি, মেজাজ, তাক */
+.hero{padding-bottom:18px}
+.hero:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:20px;background:var(--paper);-webkit-mask:radial-gradient(circle at 20px 0,#0000 19px,#000 20px) 0 0/40px 20px repeat-x;mask:radial-gradient(circle at 20px 0,#0000 19px,#000 20px) 0 0/40px 20px repeat-x}
+.qt{background:var(--navy) url(seigaiha.svg) 0 0/40px 20px;color:#fff;border-radius:18px;padding:26px 20px 22px;margin:20px 0;text-align:center;position:relative;border:2px solid var(--gold)}
+.qt:before{content:"";position:absolute;inset:0;border-radius:16px;background:rgba(11,37,89,.82)}
+.qt>*{position:relative}.qt .qm{font:700 64px/0.6 serif;color:var(--gold);display:block;height:30px}
+.qt p{font:600 20px/1.8 T,S;margin:6px 0 10px}.qt .qa{font-size:13px;color:#cfd8f0;margin-bottom:14px}.qt .qa b{color:var(--gold)}
+.mood{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mood a{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px 12px;text-decoration:none;color:var(--navy);display:grid;gap:2px;box-shadow:0 3px 0 var(--gold)}
+.mood i{font-style:normal;font-size:26px}.mood b{font:700 16px T,S}.mood small{color:var(--mute);font-size:12.5px}
+.shelf{margin:8px 0 22px}.shelf h3{font:700 18px T,S;color:var(--navy);margin:0 0 8px}
+.shelf .row{position:relative;z-index:1;display:flex;gap:12px;overflow-x:auto;padding:4px 4px 0;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.shelf .row a{flex:0 0 96px;text-decoration:none;color:var(--navy);scroll-snap-align:start;text-align:center;font-size:11.5px;font-weight:600}
+.shelf .row img{width:96px;height:140px;object-fit:cover;border-radius:4px;box-shadow:0 8px 14px rgba(11,37,89,.35);display:block;margin-bottom:6px}
+.shelf .row span{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.shelf .board{height:14px;margin-top:-24px;background:var(--navy) url(seigaiha.svg) 0 0/40px 20px;border-bottom:3px solid var(--gold);border-radius:3px}
+.shelf .row span{display:none}.shelf .row img{margin-bottom:0}.shelf .board{margin-top:-6px;height:16px}
