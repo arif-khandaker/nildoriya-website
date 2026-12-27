@@ -34,7 +34,7 @@ SHELL='''<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="
 <div class="inst" id="inst"><img src="/logo-icon-96.webp" width="30" height="30" alt=""><div><b>ইনস্টল করুন</b><small>ফোনের হোম স্ক্রিনে নীল দরিয়া</small></div><button type="button" class="ix" aria-label="বন্ধ করুন">✕</button><span class="tm"></span></div>
 <a class="wafab" id="wafab" href="https://wa.me/8801823818887?text=%E0%A6%A8%E0%A7%80%E0%A6%B2%20%E0%A6%A6%E0%A6%B0%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%B8%E0%A6%BE%E0%A6%87%E0%A6%9F%20%E0%A6%A5%E0%A7%87%E0%A6%95%E0%A7%87%20%E0%A6%AC%E0%A6%B2%E0%A6%9B%E0%A6%BF" target="_blank" rel="noopener" aria-label="WhatsApp-এ কথা বলুন"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-2.9-.4-4.1-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.6.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.1 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7s1.8 2.8 4.4 3.9c1.6.7 2.3.7 3.1.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.5-.4z"/></svg></a>
 <div class="ov" id="ov"></div><div class="sheet" id="sheet"></div><div class="rd" id="rd"></div><div class="toast" id="toast"></div>
-<link rel="stylesheet" href="/style.css?v=21"><script src="/config.js?v=11"></script><script src="/app.js?v=25"></script></body></html>'''
+<link rel="stylesheet" href="/style.css?v=22"><script src="/config.js?v=11"></script><script src="/app.js?v=26"></script></body></html>'''
 def write(path,**k):
     d=os.path.join(ROOT,path.strip('/'));os.makedirs(d,exist_ok=True)
     k.setdefault('slug','');k.setdefault('ld','');k.setdefault('noscript','');k.setdefault('ogt','website');k.setdefault('img','/logo-wide.png')
@@ -67,14 +67,14 @@ write('/author/',title='লেখক পরিচিতি — আরিফ খ�
 write('/track/',title='অর্ডার ট্র্যাক | নীল দরিয়া',desc='অর্ডার নম্বর দিয়ে আপনার বইয়ের অবস্থা দেখুন।',page='track',noidx=True)
 for b in BOOKS:
     d=b['hook']+((' দাম '+bn(b['price'])+' টাকা। লেখকের অটোগ্রাফ ও নিজ হাতে লেখা চিঠিসহ।') if b['price'] else '')
-    ld={"@context":"https://schema.org","@type":"Book","name":b['title'],"author":{"@type":"Person","name":"আরিফ খন্দকার"},"genre":b['genre'],"inLanguage":"bn","image":"https://nildoriya.com/"+b['cover'],"description":b['hook'],
+    ld={"@context":"https://schema.org","@type":"Book","name":b['title'],"author":{"@type":"Person","name":"আরিফ খন্দকার"},"genre":b['genre'],"inLanguage":"bn","image":"https://nildoriya.com/"+b['cover'],"description":" ".join(b.get('desc') or [b['hook']]),
         "url":"https://nildoriya.com/b/%s/"%b['slug'],
         "offers":{"@type":"Offer","price":b['price'],"priceCurrency":"BDT","availability":"https://schema.org/"+("OutOfStock" if b['out'] else "PreOrder" if b['pre'] else "InStock"),"url":"https://nildoriya.com/b/%s/"%b['slug']}}
     if b.get('pages'):ld['numberOfPages']=int(''.join(c for c in str(b['pages']) if c.isdigit() or c in BN).translate({ord(BN[i]):str(i) for i in range(10)}) or 0) or None
     ld={k:v for k,v in ld.items() if v}
     write('/b/%s/'%b['slug'],title='%s — আরিফ খন্দকার | নীল দরিয়া'%b['title'],desc=d,page='book',slug=b['slug'],ogt='book',img='/'+b['cover'],
           ld='\n<script type="application/ld+json">'+json.dumps(ld,ensure_ascii=False)+'</script>',
-          noscript='<div class="wrap"><h1>%s</h1><p>লেখক: আরিফ খন্দকার · %s</p><p>%s</p>%s</div>'%(e(b['title']),e(b['genre']),e(b['hook']),('<p>দাম: %s টাকা</p>'%bn(b['price'])) if b['price'] else '<p>স্টক শেষ</p>'))
+          noscript='<div class="wrap"><h1>%s</h1><p>লেখক: আরিফ খন্দকার · %s</p><p>%s</p>%s</div>'%(e(b['title']),e(b['genre']),e(b['hook'])+''.join('</p><p>'+e(x) for x in b.get('desc',[])),('<p>দাম: %s টাকা</p>'%bn(b['price'])) if b['price'] else '<p>স্টক শেষ</p>'))
 open(os.path.join(ROOT,'404.html'),'w',encoding='utf-8').write('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>পাতাটি পাওয়া যায়নি | নীল দরিয়া</title><body style="font-family:sans-serif;text-align:center;padding:60px;color:#0b2559"><h1>পাতাটি পাওয়া যায়নি</h1><p><a href="/">নীল দরিয়ার হোমে ফিরুন</a></p>')
 urls=['/','/books/','/author/']+['/b/%s/'%b['slug'] for b in BOOKS]
 open(os.path.join(ROOT,'sitemap.xml'),'w',encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join('<url><loc>https://nildoriya.com%s</loc><lastmod>%s</lastmod></url>\n'%(u,TODAY) for u in urls)+'</urlset>\n')
