@@ -1,0 +1,25 @@
+{
+ "name": "নীল দরিয়া",
+ "short_name": "নীল দরিয়া",
+ "description": "আরিফ খন্দকারের সব বই এক জায়গায়",
+ "start_url": "/",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#0b2559",
+ "theme_color": "#0b2559",
+ "lang": "bn",
+ "icons": [
+  {
+   "src": "/logo-icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/logo-icon.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}

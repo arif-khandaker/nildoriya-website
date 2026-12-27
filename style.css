@@ -278,3 +278,49 @@ footer .fb{border-top:1px solid rgba(255,255,255,.14);padding-top:12px;color:#9f
 @media(min-width:820px){.ebs{padding:24px 22px 26px}.ebg{gap:16px}}
 .chip.ebchip{border-color:var(--gold);background:#fff7e0;font-weight:700}.chip.ebchip.on{background:var(--navy);color:#fff}
 .chips+.ebs,.sec+#ebx .ebs{margin-top:18px}
+
+/* ===== UX polish (v11) ===== */
+.btn,.chip,.nav a,.bnav a{-webkit-tap-highlight-color:transparent}
+.btn:active{transform:translateY(1px) scale(.99)}
+.card{transition:transform .18s,box-shadow .18s}
+@media(hover:hover){.card:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(11,37,89,.16)}}
+.card .im img{border-radius:4px}
+.card h3 a{display:block;padding:3px 0;min-height:24px}
+.sec h2 a{padding:10px 4px;margin:-10px -4px}
+.btn.sq{min-width:44px;min-height:44px}
+.card .acts .btn{min-height:44px}
+.hd .search button{min-height:40px}
+.brand{min-height:40px}
+.crumb a{display:inline-block;padding:6px 2px}
+.chip{min-height:40px;display:inline-flex;align-items:center}
+/* বইয়ের পাতা: মোবাইলে নিচের স্থির বারই প্রধান অর্ডার বোতাম */
+.bk .inl{display:none}.bk .addb{flex:1}
+@media(min-width:820px){.bk .inl{display:inline-flex}.bk .addb{flex:none}}
+.shr{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 4px;font-size:13px;color:var(--mute)}
+.shr a,.shr button{border:1.5px solid var(--line);background:#fff;color:var(--navy);border-radius:99px;padding:8px 14px;font:600 13px S;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+/* ইনস্টল: শুধু ব্রাউজার সত্যিই ইনস্টল করতে দিলে দেখায়, বন্ধ করা যায় */
+.inst{display:none}.inst.on{display:flex}
+.inst .ix{background:none;border:0;color:#cfd8f0;font-size:16px;padding:6px 4px 6px 8px;min-width:32px;min-height:32px}
+/* ভাসমান WhatsApp */
+.wafab{position:fixed;right:12px;bottom:84px;z-index:60;width:46px;height:46px;opacity:.96;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 6px 16px rgba(0,0,0,.28)}
+.wafab svg{width:26px;height:26px}
+body.adm .wafab{display:none}
+@media(min-width:820px){.wafab{right:24px;bottom:84px}}
+@media(max-width:819px){.inst.on{bottom:140px}}
+.btn.wa{background:#25d366;color:#fff}
+/* ব্যাগে আরও বই */
+.up{margin:4px 0 10px}.up>b{font:700 13.5px S;color:var(--navy)}
+.up .ul{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 8px;scroll-snap-type:x mandatory}
+.up .ui{flex:0 0 78%;max-width:250px;display:flex;gap:8px;align-items:center;border:1.5px dashed var(--line);border-radius:12px;padding:7px;background:#fff;scroll-snap-align:start}
+.up .ui img{width:38px;height:54px;object-fit:cover;border-radius:3px}
+.up .ui span{flex:1;font:600 13px/1.25 S;color:var(--navy)}.up .ui small{display:block;color:var(--mute);font-weight:500}
+.up .ui button{flex:none;width:44px;height:44px;border-radius:10px;border:2px solid var(--navy);background:#fff;color:var(--navy);font-size:20px}
+.fh{margin:8px 0 0;font:600 13px S;color:var(--navy);background:#fff7df;border:1px dashed var(--gold);border-radius:10px;padding:8px 10px}
+.fh.ok{background:#eaf8ee;border-color:var(--ok);color:#1b6a35}
+.sum .fr{color:#1b6a35}
+.ok .cp{margin:6px auto 4px;display:block;background:none;border:1.5px solid var(--line);border-radius:99px;padding:8px 14px;font:600 13px S;color:var(--navy);min-height:40px}
+/* লোড হওয়ার সময় ফাঁকা ঘর */
+.sk .im{aspect-ratio:2/3;background:linear-gradient(100deg,#ece6d8 30%,#f6f1e4 50%,#ece6d8 70%);background-size:200% 100%;animation:skl 1.2s linear infinite;border-radius:6px}
+.sk .bd i{display:block;height:12px;margin:10px 0;border-radius:6px;background:#ece6d8}.sk .bd i.s{width:55%}
+@keyframes skl{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){.sk .im{animation:none}.card,.btn{transition:none}}
