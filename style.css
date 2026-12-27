@@ -373,3 +373,5 @@ body:has(.sticky) .inst.on{bottom:72px}
 }
 
 .syn{margin:18px 0 6px}.syn h2{font:700 20px T,S;color:var(--navy);margin:0 0 10px;padding-bottom:6px;border-bottom:2px solid var(--gold);display:inline-block}.syn p{font:400 16.5px/1.95 T,S;margin:0 0 12px;color:#1b2a4a}.syn p:last-child{font-weight:600;color:var(--navy)}
+
+.wask{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:2px solid #1fa855;color:#0d6b34;background:#f0fbf4;border-radius:12px;padding:11px 14px;margin:0 0 12px;font:700 16px T,S;text-decoration:none}.wask span{font-size:20px}.wask small{flex-basis:100%;font:400 13px S;color:#3d7a55;margin-left:30px;margin-top:-6px}
