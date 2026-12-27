@@ -355,3 +355,6 @@ body:has(.sticky) .inst.on{bottom:72px}
 .inst.on .ix{margin-left:auto}
 .inst .tm{left:0;right:0;bottom:0;border-radius:0}
 }
+/* ঢেউ-কিনারা: হিরোর নিচে */
+.hero{padding-bottom:18px}
+.hero:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:20px;background:var(--paper);-webkit-mask:radial-gradient(circle at 20px 0,#0000 19px,#000 20px) 0 0/40px 20px repeat-x;mask:radial-gradient(circle at 20px 0,#0000 19px,#000 20px) 0 0/40px 20px repeat-x}
