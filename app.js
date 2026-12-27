@@ -35,10 +35,12 @@ function home(){
 function shop(){
  var g=decodeURIComponent((location.search.split("g=")[1]||"").split("&")[0]);
  var gs=["সব"].concat(Array.from(new Set(BOOKS.map(function(b){return b.genre.replace(/ উপন্যাস$/,"")}))));
+ var so=decodeURIComponent((location.search.split("s=")[1]||"").split("&")[0]);
  var S=sortBooks(BOOKS).filter(function(b){return g!=="ই-বুক"&&(!g||g==="সব"||b.genre.indexOf(g)===0)});
+ if(so==="lo"||so==="hi")S=S.slice().sort(function(x,y){return (x.out?1:0)-(y.out?1:0)||(so==="lo"?x.price-y.price:y.price-x.price)});
  app.innerHTML='<div class="wrap"><section class="sec"><h2>'+(g==="ই-বুক"?'ই-বুক':'সব বই <small style="font:500 13px S;color:var(--mute)">('+bn(S.length)+'টি)</small>')+'</h2>'
  +'<div class="chips">'+gs.slice(0,7).concat(["ই-বুক"]).map(function(x){return '<a class="chip'+((g||"সব")===x?' on':'')+(x==="ই-বুক"?' ebchip':'')+'" href="/books/?g='+encodeURIComponent(x)+'">'+x+'</a>'}).join("")+'</div>'
- +(g==="ই-বুক"?'':'<p class="fine" style="text-align:left;margin:-2px 0 10px">সাজানো: নতুন বই আগে → বেশি দাম থেকে কম দাম → স্টক শেষ সবার শেষে</p><div class="grid">'+S.map(card).join("")+'</div>')+'</section><div id="ebx"></div></div>';nav("books");
+ +(g==="ই-বুক"?'':'<div class="srt"><span>সাজান:</span>'+[["","নতুন আগে"],["lo","কম দাম"],["hi","বেশি দাম"]].map(function(o){return '<a class="'+(so===o[0]?'on':'')+'" href="/books/?'+(g?'g='+encodeURIComponent(g)+'&':'')+(o[0]?'s='+o[0]:'')+'">'+o[1]+'</a>'}).join("")+'</div><div class="grid">'+S.map(card).join("")+'</div>')+'</section><div id="ebx"></div></div>';nav("books");
  if(!g||g==="সব"||g==="ই-বুক")fetch("/ebooks.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(E){
   var el=$("#ebx");if(!el||!E.length)return;
   el.innerHTML='<section class="ebs" id="ebooks"><div class="ebh"><span class="ebi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="6" y="2.5" width="12" height="19" rx="2.4"/><path d="M10 18.5h4" stroke-linecap="round"/></svg></span><div><h2>ই-বুক <small>ফোনেই পড়ুন</small></h2><p>ডেলিভারির অপেক্ষা নেই। যে ই-বুকে চাপবেন, সরাসরি <b>বই জংশন</b>-এর সেই বইয়ের পাতায় চলে যাবেন।</p></div></div><div class="grid ebg">'
@@ -107,7 +109,7 @@ function orderSheet(){
  +'<label>কোথায় ডেলিভারি</label><div class="pay zone"><div data-zone="in" class="'+(me.zone==="in"?"on":"")+'"><b>ঢাকার ভেতরে</b><small>ডেলিভারি '+tk(DELIV_IN)+'</small></div><div data-zone="out" class="'+(me.zone==="out"?"on":"")+'"><b>ঢাকার বাইরে</b><small>ডেলিভারি '+tk(DELIV_OUT)+'</small></div></div>'
  +freeHint(sub)+'<div class="pay"><div><b>✔ ক্যাশ অন ডেলিভারি</b><small>এখন কিছুই দিতে হবে না। বই হাতে পেয়ে বইয়ের দাম ও ডেলিভারি চার্জ একসাথে দিন</small></div></div>'
  +'<div class="sum"><div><span>বইয়ের দাম</span><span>'+tk(sub)+'</span></div><div><span>ডেলিভারি চার্জ (বই হাতে পেয়ে)</span><span>'+(D?tk(D):'<b class="fr">ফ্রি</b>')+'</span></div><div class="tot"><span>সর্বমোট</span><span>'+tk(sub+D)+'</span></div></div>'
- +'<button class="btn gold block" id="place">⚡ অর্ডার নিশ্চিত করুন · '+tk(sub+D)+'</button><p class="fine">আপনার তথ্য ফোনে মনে থাকবে, পরেরবার এক চাপেই অর্ডার।</p>'+(CFG.bkash?'<p class="fine">চাইলে আগাম বিকাশেও দিতে পারেন: '+esc(CFG.bkash)+' (পার্সোনাল)। না দিলেও অর্ডার হবে।</p>':''));
+ +'<button class="btn gold block" id="place">⚡ অর্ডার নিশ্চিত করুন · '+tk(sub+D)+'</button><p class="fine">আপনার তথ্য ফোনে মনে থাকবে, পরেরবার এক চাপেই অর্ডার।</p>'+(CFG.bkash?'<div class="pay2"><b>চাইলে আগাম পাঠাতে পারেন (ঐচ্ছিক)</b><span>বিকাশ (সেন্ড মানি), নগদ ও রকেট</span><button type="button" class="cp" data-copy="'+esc(CFG.bkash)+'">'+esc(CFG.bkash)+' ⧉ কপি</button><small>না পাঠালেও অর্ডার হবে, বই হাতে পেয়ে দিলেই চলবে।</small></div>':''));
 }
 async function place(){
  var btn=$("#place");

@@ -333,3 +333,11 @@ body.adm .wafab{display:none}
 .cv .rt i{position:absolute;top:0;left:0;right:0;text-align:center;font-style:normal;font-weight:700;font-size:30px;line-height:1;color:#1f5fd6;animation:rtn 1.6s ease-in-out infinite}
 @keyframes rtn{0%,100%{transform:translate(0,0)}50%{transform:translate(3px,-3px)}}
 @media(prefers-reduced-motion:reduce){.cv .rt i{animation:none}}
+.pay2{margin:12px 0 0;padding:12px;border:1.5px dashed var(--gold);border-radius:14px;background:#fffaf0;text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center}
+.pay2 b{font-size:14px;color:var(--navy)}.pay2 span{font-size:13px;color:#555}.pay2 small{font-size:12px;color:#666}
+.pay2 .cp{margin:0;display:block;background:#fff;border:1.5px solid var(--navy);border-radius:99px;padding:8px 16px;font:700 16px S;color:var(--navy);min-height:42px}
+.srt{display:flex;gap:8px;align-items:center;margin:0 0 12px;font-size:13px;color:var(--mute);flex-wrap:wrap}
+.srt a{border:1.5px solid var(--line);background:#fff;color:var(--navy);border-radius:99px;padding:7px 13px;font:600 13px S;text-decoration:none;min-height:36px;display:inline-flex;align-items:center}
+.srt a.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.shr{gap:6px;font-size:12px}.shr a,.shr button{padding:7px 11px;font-size:12.5px}
+.shr span{flex-basis:100%}
