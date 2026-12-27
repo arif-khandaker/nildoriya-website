@@ -14,6 +14,7 @@ window.ND_CONFIG = {
     appId: "1:73917316133:web:e27e347972ac4ba82f53cc"
   },
   ntfy: "nd-a1b54a8d8420ccd2ba33",
+  notify: "",   /* Cloudflare Worker-এর ঠিকানা (Telegram খবরের জন্য), ওয়ার্কার বানানোর পর এখানে বসবে */
   form: { id: "1FAIpQLSf0-SKj-atVrMUNDH6zUwF5tTs_NQlCbo7z8Bmu4n2fl48iGg", entry: "entry.1051039310" },
   fbPixel: "2185948156141159",
   freeDelivery: 3000, // টাকার অঙ্ক (যেমন 1500): এর ওপরে অর্ডার হলে ডেলিভারি ফ্রি। 0 = বন্ধ
