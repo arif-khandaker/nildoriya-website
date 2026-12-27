@@ -109,7 +109,7 @@ function orderSheet(){
  +'<label>কোথায় ডেলিভারি</label><div class="pay zone"><div data-zone="in" class="'+(me.zone==="in"?"on":"")+'"><b>ঢাকার ভেতরে</b><small>ডেলিভারি '+tk(DELIV_IN)+'</small></div><div data-zone="out" class="'+(me.zone==="out"?"on":"")+'"><b>ঢাকার বাইরে</b><small>ডেলিভারি '+tk(DELIV_OUT)+'</small></div></div>'
  +freeHint(sub)+'<div class="pay"><div><b>✔ ক্যাশ অন ডেলিভারি</b><small>এখন কিছুই দিতে হবে না। বই হাতে পেয়ে বইয়ের দাম ও ডেলিভারি চার্জ একসাথে দিন</small></div></div>'
  +'<div class="sum"><div><span>বইয়ের দাম</span><span>'+tk(sub)+'</span></div><div><span>ডেলিভারি চার্জ (বই হাতে পেয়ে)</span><span>'+(D?tk(D):'<b class="fr">ফ্রি</b>')+'</span></div><div class="tot"><span>সর্বমোট</span><span>'+tk(sub+D)+'</span></div></div>'
- +'<button class="btn gold block" id="place">⚡ অর্ডার নিশ্চিত করুন · '+tk(sub+D)+'</button><p class="fine">আপনার তথ্য ফোনে মনে থাকবে, পরেরবার এক চাপেই অর্ডার।</p>'+(CFG.bkash?'<div class="pay2"><b>চাইলে আগাম পাঠাতে পারেন (ঐচ্ছিক)</b><span>বিকাশ · নগদ · রকেট — সেন্ড মানি</span><button type="button" class="cp" data-copy="'+esc(CFG.bkash)+'">'+esc(CFG.bkash)+' ⧉ কপি</button><small>না পাঠালেও অর্ডার হবে, বই হাতে পেয়ে দিলেই চলবে।</small></div>':''));
+ +'<button class="btn gold block" id="place">⚡ অর্ডার নিশ্চিত করুন · '+tk(sub+D)+'</button><p class="fine">আপনার তথ্য ফোনে মনে থাকবে, পরেরবার এক চাপেই অর্ডার।</p>'+(CFG.bkash?'<div class="pay2"><b>চাইলে আগাম পাঠাতে পারেন (ঐচ্ছিক)</b><span>বিকাশ (সেন্ড মানি), নগদ ও রকেট</span><button type="button" class="cp" data-copy="'+esc(CFG.bkash)+'">'+esc(CFG.bkash)+' ⧉ কপি</button><small>না পাঠালেও অর্ডার হবে, বই হাতে পেয়ে দিলেই চলবে।</small></div>':''));
 }
 async function place(){
  var btn=$("#place");
