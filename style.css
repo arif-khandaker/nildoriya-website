@@ -371,3 +371,5 @@ body:has(.sticky) .inst.on{bottom:72px}
 .hero .btn{padding:8px 10px;font-size:13px;border-radius:9px;white-space:nowrap}
 .hero .btn.line{border-width:1.5px}
 }
+
+.syn{margin:18px 0 6px}.syn h2{font:700 20px T,S;color:var(--navy);margin:0 0 10px;padding-bottom:6px;border-bottom:2px solid var(--gold);display:inline-block}.syn p{font:400 16.5px/1.95 T,S;margin:0 0 12px;color:#1b2a4a}.syn p:last-child{font-weight:600;color:var(--navy)}

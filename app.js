@@ -55,7 +55,7 @@ function detail(slug){
  +'<h1>'+b.title+'</h1><div class="meta">লেখক: <b>আরিফ খন্দকার</b> · '+b.genre+'</div><div class="big">'+pr(b)+'</div>'
  +'<div style="display:flex;gap:8px;margin:12px 0"><button class="btn gold inl" style="flex:1" data-one="'+b.slug+'"'+(b.out?' disabled':'')+'>⚡ '+(b.out?'স্টক শেষ':b.pre?'এক ক্লিকে প্রি-অর্ডার':'এক ক্লিকে অর্ডার')+'</button>'+(b.out?'':'<button class="btn line addb" style="color:var(--navy)" data-add="'+b.slug+'">＋ ব্যাগে রাখুন</button>')+'</div>'
   +'<div class="gift"><div><span class="e">🖋️</span><span><b>লেখকের অটোগ্রাফ</b>বইয়ের ভেতরে লেখকের নিজ হাতের স্বাক্ষর</span></div><div><span class="e">✉️</span><span><b>লেখকের নিজ হাতে লেখা চিঠি</b>লেখকের হাতে লেখা, বইয়ের সাথে উপহার</span></div></div>'
- +'<p class="hook">'+b.hook+'</p>'+shareRow(b)
+ +'<p class="hook">'+b.hook+'</p>'+shareRow(b)+(b.desc?'<div class="syn"><h2>সারসংক্ষেপ</h2>'+b.desc.map(function(t){return '<p>'+esc(t)+'</p>'}).join("")+'</div>':'')
  +'<div class="facts"><div><small>ধরন</small>'+b.genre+'</div><div><small>প্রকাশ</small>'+(b.yearTxt||"—")+'</div>'+(b.pages?'<div><small>পৃষ্ঠা</small>'+bn(b.pages)+'</div>':'')+'<div><small>ডেলিভারি চার্জ</small>ঢাকায় '+tk(DELIV_IN)+', ঢাকার বাইরে '+tk(DELIV_OUT)+'</div></div></div></div>'
  +(sim.length?'<section class="sec"><h2>এই ধরনের আরও বই</h2><div class="grid">'+sim.map(card).join("")+'</div></section>':'')+'</div>'
  +'<div class="sticky"><span class="p">'+pr(b)+'</span><button class="btn gold" data-one="'+b.slug+'"'+(b.out?' disabled':'')+'>⚡ '+(b.out?'স্টক শেষ':b.pre?'এক ক্লিকে প্রি-অর্ডার':'এক ক্লিকে অর্ডার')+'</button></div>';
