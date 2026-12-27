@@ -50,6 +50,11 @@
           + '<div class="nr-end">নমুনা এখানেই শেষ। পুরোটা পড়তে বইটি সংগ্রহ করুন।</div></div></div>'
           + '<div class="nr-bar">' + cta + '<button type="button" class="btn back" data-x>বইয়ে ফিরুন</button></div>';
         var zoom = 1, inner = h0.querySelector(".nr-rd-in");
+        try { if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion:reduce)").matches) {
+          var sc0 = h0.querySelector(".nr-rd-sc"), pgs = h0.querySelectorAll(".nr-pg");
+          var io0 = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("pt-in"); io0.unobserve(e.target); } }); }, { root: sc0, threshold: 0.12 });
+          pgs.forEach(function (pg, i) { if (i > 0) { pg.classList.add("pt"); io0.observe(pg); } });
+        } } catch (e1) {}
         h0.addEventListener("click", function (e) {
           var z = e.target.closest("[data-z]");
           if (z) { zoom = Math.max(1, Math.min(3, zoom + (+z.dataset.z) * 0.5)); inner.style.width = "min(" + (zoom * 100) + "%," + (820 * zoom) + "px)"; if (zoom === 1) inner.style.width = ""; }
