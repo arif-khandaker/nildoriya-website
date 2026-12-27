@@ -324,3 +324,12 @@ body.adm .wafab{display:none}
 .sk .bd i{display:block;height:12px;margin:10px 0;border-radius:6px;background:#ece6d8}.sk .bd i.s{width:55%}
 @keyframes skl{to{background-position:-200% 0}}
 @media(prefers-reduced-motion:reduce){.sk .im{animation:none}.card,.btn{transition:none}}
+
+/* ===== "একটু পড়ে দেখুন" ট্যাব (বইয়ের পাতা) ===== */
+.cv{position:relative}
+.cv.has{cursor:pointer}
+.cv .rt{position:absolute;left:6px;top:70px;z-index:5;width:34px;padding-top:34px;display:flex;flex-direction:column;align-items:center;pointer-events:none}
+.cv .rt b{writing-mode:vertical-rl;transform:rotate(180deg);font:700 17px/1 S;letter-spacing:.02em;white-space:nowrap;color:#d92d2d}
+.cv .rt i{position:absolute;top:0;left:0;right:0;text-align:center;font-style:normal;font-weight:700;font-size:30px;line-height:1;color:#1f5fd6;animation:rtn 1.6s ease-in-out infinite}
+@keyframes rtn{0%,100%{transform:translate(0,0)}50%{transform:translate(3px,-3px)}}
+@media(prefers-reduced-motion:reduce){.cv .rt i{animation:none}}
