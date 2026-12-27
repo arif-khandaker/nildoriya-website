@@ -17,6 +17,7 @@ var isNew=function(b){return b.pre||b.year>=2026};
 function sortBooks(a){return a.slice().sort(function(x,y){
  if(x.out!==y.out)return x.out?1:-1;
  if(isNew(x)!==isNew(y))return isNew(x)?-1:1;
+ if(!!x.pin!==!!y.pin)return x.pin?-1:1;
  if(x.price!==y.price)return y.price-x.price;
  return y.year-x.year;});}
 function tag(b){return b.out?'<span class="tag out">স্টক শেষ</span>':b.pre?'<span class="tag pre">প্রি-অর্ডার</span>':isNew(b)?'<span class="tag">নতুন</span>':''}
