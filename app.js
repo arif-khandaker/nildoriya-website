@@ -49,11 +49,10 @@ function detail(slug){
  var b=by(slug);if(!b){location.href="/";return}
  if(b.price)FBQ("track","ViewContent",fbItem(b));
  var sim=sortBooks(BOOKS).filter(function(x){return x.slug!==slug&&x.genre===b.genre&&!x.out}).slice(0,5);
- app.innerHTML='<div class="wrap"><div class="crumb"><a href="/">হোম</a> › <a href="/books/">সব বই</a> › '+b.title+'</div><div class="bk"><div class="cv">'+tag(b)+'<img src="'+b.cover+'" alt="'+b.title+'"></div><div>'
+ app.innerHTML='<div class="wrap"><div class="crumb"><a href="/">হোম</a> › <a href="/books/">সব বই</a> › '+b.title+'</div><div class="bk"><div class="cv'+(b.read?' has':'')+'"'+(b.read?' data-read="'+b.slug+'" role="button" tabindex="0" aria-label="'+esc(b.title)+' — একটু পড়ে দেখুন"':'')+'>'+tag(b)+(b.read?'<span class="rt" aria-hidden="true"><i>↗</i><b>একটু পড়ে দেখুন</b></span>':'')+'<img src="'+b.cover+'" alt="'+esc(b.title)+'"></div><div>'
  +'<h1>'+b.title+'</h1><div class="meta">লেখক: <b>আরিফ খন্দকার</b> · '+b.genre+'</div><div class="big">'+pr(b)+'</div>'
  +'<div style="display:flex;gap:8px;margin:12px 0"><button class="btn gold inl" style="flex:1" data-one="'+b.slug+'"'+(b.out?' disabled':'')+'>⚡ '+(b.out?'স্টক শেষ':b.pre?'এক ক্লিকে প্রি-অর্ডার':'এক ক্লিকে অর্ডার')+'</button>'+(b.out?'':'<button class="btn line addb" style="color:var(--navy)" data-add="'+b.slug+'">＋ ব্যাগে রাখুন</button>')+'</div>'
- +(b.sample?'<button class="btn navy block" data-read="'+b.slug+'">📖 একটু পড়ে দেখুন</button>':'')
- +'<div class="gift"><div><span class="e">🖋️</span><span><b>লেখকের অটোগ্রাফ</b>বইয়ের ভেতরে লেখকের নিজ হাতের স্বাক্ষর</span></div><div><span class="e">✉️</span><span><b>লেখকের নিজ হাতে লেখা চিঠি</b>লেখকের হাতে লেখা, বইয়ের সাথে উপহার</span></div></div>'
+  +'<div class="gift"><div><span class="e">🖋️</span><span><b>লেখকের অটোগ্রাফ</b>বইয়ের ভেতরে লেখকের নিজ হাতের স্বাক্ষর</span></div><div><span class="e">✉️</span><span><b>লেখকের নিজ হাতে লেখা চিঠি</b>লেখকের হাতে লেখা, বইয়ের সাথে উপহার</span></div></div>'
  +'<p class="hook">'+b.hook+'</p>'+shareRow(b)
  +'<div class="facts"><div><small>ধরন</small>'+b.genre+'</div><div><small>প্রকাশ</small>'+(b.yearTxt||"—")+'</div>'+(b.pages?'<div><small>পৃষ্ঠা</small>'+bn(b.pages)+'</div>':'')+'<div><small>ডেলিভারি চার্জ</small>ঢাকায় '+tk(DELIV_IN)+', ঢাকার বাইরে '+tk(DELIV_OUT)+'</div></div></div></div>'
  +(sim.length?'<section class="sec"><h2>এই ধরনের আরও বই</h2><div class="grid">'+sim.map(card).join("")+'</div></section>':'')+'</div>'
@@ -126,8 +125,10 @@ async function place(){
  if(!ok&&!wa){btn.disabled=false;btn.textContent="আবার চেষ্টা করুন";toast("অর্ডার পাঠানো যায়নি, একটু পরে আবার চেষ্টা করুন");return}
  ls.set("nd_last",id);CART=[];cartSave();
  openSheet('<div class="ok"><div class="ck">✓</div><h3 style="justify-content:center">'+(ok?'অর্ডার পেয়ে গেছি!':'প্রায় হয়ে গেছে')+'</h3><div class="post">'+id+'</div><button type="button" class="cp" data-copy="'+id+'">অর্ডার নম্বর কপি করুন</button>'+(ok?'<p>'+n+', আমরা শীঘ্রই ফোন করে নিশ্চিত করব।<br>বই হাতে পেয়ে '+tk(o.total)+' দিন (বই + ডেলিভারি '+tk(D)+').</p>':'<p>অর্ডারটি আমাদের কাছে পাঠাতে নিচের বাটনে চাপুন (WhatsApp খুলবে)।</p><a class="btn gold block" href="'+wa+'" target="_blank" rel="noopener">WhatsApp-এ অর্ডার পাঠান</a>')+'<div class="sum"><div class="tot"><span>পেমেন্ট</span><span>ক্যাশ অন ডেলিভারি</span></div></div>'+(ok?'<a class="btn navy block" href="/track/">অর্ডারের অবস্থা দেখুন</a>'+(CFG.whatsapp?'<a class="btn wa block" style="margin-top:8px" href="https://wa.me/'+CFG.whatsapp+'?text='+encodeURIComponent("নীল দরিয়ায় আমার অর্ডার "+id+" নিয়ে একটা প্রশ্ন ছিল")+'" target="_blank" rel="noopener">💬 কিছু জানার থাকলে WhatsApp করুন</a>':'')+'<p class="fine">এই নম্বরটা সেভ বা স্ক্রিনশট করে রাখুন, অর্ডার ট্র্যাকে লাগবে।</p>':'')+'<button class="btn line block" style="margin-top:8px;color:var(--navy)" data-close>আরও বই দেখি</button></div>')}
-function reader(slug){var b=by(slug);if(!b||!b.sample)return;var r=$("#rd");
- r.innerHTML='<div class="top"><b>'+b.title+' — একটু পড়ে দেখুন</b><button class="x" data-rclose>✕</button></div><div class="pages">'+b.sample.map(function(p){return '<div class="pg">'+(p.h?'<h4>'+p.h+'</h4>':'')+p.p.map(function(t){return '<p>'+t+'</p>'}).join("")+'<div class="n">— '+bn(p.n)+' —</div></div>'}).join("")+'<div class="end"><b>পড়ে ভালো লাগলে?</b><br><button class="btn gold" style="margin-top:8px" data-one="'+b.slug+'" data-rclose>⚡ এক ক্লিকে অর্ডার</button></div></div>';r.className="rd on"}
+/* "একটু পড়ে দেখুন": প্রথমবার চাপলে পাঠকের ফাইল আনে, তারপর বইয়ের পাতা খোলে */
+var rdP=null;
+function loadReader(){if(rdP)return rdP;rdP=new Promise(function(ok,no){var l=document.createElement("link");l.rel="stylesheet";l.href="/reader.css?v=4";document.head.appendChild(l);var sc=document.createElement("script");sc.src="/reader.js?v=3";sc.onload=ok;sc.onerror=function(){rdP=null;no()};document.head.appendChild(sc)});return rdP}
+function openReader(slug){var b=by(slug);if(!b)return;toast("পাতা খুলছে…");loadReader().then(function(){var t=$("#toast");t.className="toast";window.ndReader.open(slug,{out:b.out,label:b.out?"স্টক শেষ":b.pre?"⚡ এক ক্লিকে প্রি-অর্ডার":"⚡ এক ক্লিকে অর্ডার"})},function(){toast("পাতা আনা যায়নি, একটু পরে আবার চেষ্টা করুন")})}
 function toast(m){var t=$("#toast");t.textContent=m;t.className="toast on";setTimeout(function(){t.className="toast"},2600)}
 function nav(t){document.body.className="";document.querySelectorAll(".bnav a[data-t]").forEach(function(a){a.classList.toggle("on",a.dataset.t===t)})}
 function route(){var p=window.ND_PAGE||"home";$("#sug").className="sug";$("#rd").className="rd";closeSheet();if(p==="book")detail(window.ND_BOOK);else if(p==="books")shop();else if(p==="track")track();else if(p==="author")nav("author");else home()}
@@ -138,12 +139,12 @@ function suggest(){var v=q.value.trim();if(!v){sug.className="sug";return}
  sug.innerHTML=r.length?r.map(function(b){return '<a href="/b/'+b.slug+'/"><img src="'+b.cover+'" alt=""><span><b>'+b.title+'</b><small>'+pr(b)+' · '+b.genre+'</small></span></a>'}).join(""):'<a><span>"'+v+'" নামে কোনো বই পাইনি</span></a>';sug.className="sug on"}
 q.oninput=suggest;q.onfocus=suggest;
 $("#sf").onsubmit=function(e){e.preventDefault();var v=q.value.trim();if(!v)return;var r=BOOKS.filter(function(b){return b.title.indexOf(v)>-1});sug.className="sug";if(r.length===1)location.href="/b/"+r[0].slug+"/";else location.href="/books/"};
+document.addEventListener("keydown",function(e){var r=e.target.closest&&e.target.closest("[data-read]");if(r&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openReader(r.dataset.read)}});
 document.addEventListener("click",function(e){var t=e.target;
  if(!t.closest(".search"))sug.className="sug";
  var o=t.closest("[data-one]");if(o&&!o.disabled){add(o.dataset.one,true);var rd=$("#rd");rd.className="rd";orderSheet();return}
  if(t.closest("[data-add]")){var a=t.closest("[data-add]");add(a.dataset.add);toast("ব্যাগে রাখা হয়েছে ✓");return}
- var r=t.closest("[data-read]");if(r){reader(r.dataset.read);return}
- if(t.closest("[data-rclose]")){$("#rd").className="rd";return}
+ var r=t.closest("[data-read]");if(r){openReader(r.dataset.read);return}
  var up=t.closest("[data-up]");if(up){keep();add(up.dataset.up);orderSheet();return}
  var cpb=t.closest("[data-copy]");if(cpb){var tx=cpb.dataset.copy;(navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(tx):Promise.reject()).then(function(){toast("কপি হয়েছে ✓")},function(){toast("কপি করা যায়নি, হাতে লিখে রাখুন")});return}
  var qq=t.closest("[data-q]");if(qq){keep();var c=CART.filter(function(x){return x.s===qq.dataset.q})[0];c.q+=+qq.dataset.d;if(c.q<1)CART=CART.filter(function(x){return x!==c});cartSave();orderSheet();return}
