@@ -41,10 +41,10 @@ function shop(){
  var gs=["সব"].concat(Array.from(new Set(BOOKS.map(function(b){return b.genre.replace(/ উপন্যাস$/,"")}))));
  var so=decodeURIComponent((location.search.split("s=")[1]||"").split("&")[0]);
  var S=sortBooks(BOOKS).filter(function(b){return g!=="ই-বুক"&&(!g||g==="সব"||b.genre.indexOf(g)===0)});
- if(so==="lo"||so==="hi")S=S.slice().sort(function(x,y){return (x.out?1:0)-(y.out?1:0)||(so==="lo"?x.price-y.price:y.price-x.price)});
+ if(so==="old")S=S.slice().sort(function(x,y){return (x.out?1:0)-(y.out?1:0)||(x.year-y.year)});else if(so==="abc")S=S.slice().sort(function(x,y){return (x.out?1:0)-(y.out?1:0)||String(x.title).localeCompare(String(y.title),"bn")});else if(so==="in")S=S.filter(function(x){return !x.out});
  app.innerHTML='<div class="wrap"><section class="sec"><h2>'+(g==="ই-বুক"?'ই-বুক':'সব বই <small style="font:500 13px S;color:var(--mute)">('+bn(S.length)+'টি)</small>')+'</h2>'
  +'<div class="chips">'+gs.slice(0,7).concat(["ই-বুক"]).map(function(x){return '<a class="chip'+((g||"সব")===x?' on':'')+(x==="ই-বুক"?' ebchip':'')+'" href="/books/?g='+encodeURIComponent(x)+'">'+x+'</a>'}).join("")+'</div>'
- +(g==="ই-বুক"?'':'<div class="srt"><span>সাজান:</span>'+[["","নতুন আগে"],["lo","কম দাম"],["hi","বেশি দাম"]].map(function(o){return '<a class="'+(so===o[0]?'on':'')+'" href="/books/?'+(g?'g='+encodeURIComponent(g)+'&':'')+(o[0]?'s='+o[0]:'')+'">'+o[1]+'</a>'}).join("")+'</div><div class="grid">'+S.map(card).join("")+'</div>')+'</section><div id="ebx"></div></div>';nav("books");
+ +(g==="ই-বুক"?'':'<div class="srt"><span>সাজান:</span>'+[["","নতুন আগে"],["old","পুরোনো"],["abc","অ-আ"],["in","স্টকে আছে"]].map(function(o){return '<a class="'+(so===o[0]?'on':'')+'" href="/books/?'+(g?'g='+encodeURIComponent(g)+'&':'')+(o[0]?'s='+o[0]:'')+'">'+o[1]+'</a>'}).join("")+'</div><div class="grid">'+S.map(card).join("")+'</div>')+'</section><div id="ebx"></div></div>';nav("books");
  if(!g||g==="সব"||g==="ই-বুক")fetch("/ebooks.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(E){
   var el=$("#ebx");if(!el||!E.length)return;
   el.innerHTML='<section class="ebs" id="ebooks"><div class="ebh"><span class="ebi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="6" y="2.5" width="12" height="19" rx="2.4"/><path d="M10 18.5h4" stroke-linecap="round"/></svg></span><div><h2>ই-বুক <small>ফোনেই পড়ুন</small></h2><p>ডেলিভারির অপেক্ষা নেই। যে ই-বুকে চাপবেন, সরাসরি <b>বই জংশন</b>-এর সেই বইয়ের পাতায় চলে যাবেন।</p></div></div><div class="grid ebg">'
