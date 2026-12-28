@@ -392,3 +392,15 @@ body:has(.sticky) .inst.on{bottom:72px}
 .card.rv-in:active,.card:not(.rv):active{transform:translateY(-4px)}
 @media(hover:hover){.card.rv-in:hover,.card:not(.rv):hover{transform:translateY(-5px);box-shadow:0 14px 28px rgba(11,37,89,.18)}}
 }
+
+/* ফ্রি-ডেলিভারি ব্যানার, ধরন-চিপ, কল বোতাম, স্টক-শেষ ব্যান্ড */
+.fdb{display:flex;align-items:center;gap:12px;margin:14px 0 6px;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,#143476,#0b2559);color:#fff!important;text-decoration:none;box-shadow:0 10px 22px rgba(11,37,89,.28);border:2px solid var(--gold)}
+.fdb .g{font-size:30px}.fdb span:nth-child(2){flex:1;font:500 13.5px/1.5 S;color:#f4efe2}.fdb b{display:block;font:800 17px/1.4 T,S;color:var(--gold)}.fdb i{font:700 28px/1 S;font-style:normal;color:var(--gold)}
+.gch{margin:14px 0 4px}.gch>span{display:block;font:700 14px S;color:var(--mute);margin-bottom:6px}
+.gch .chip{border-color:var(--navy);color:var(--navy);background:#fff;text-decoration:none}
+.fdn{margin:0 0 12px;padding:10px 14px;border:1.5px dashed var(--gold2);border-radius:12px;background:#fff8e6;color:var(--navy);font:700 14.5px/1.5 S}
+.callb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px;padding:11px 14px;border-radius:12px;background:#fff;border:2px solid var(--navy);color:var(--navy)!important;font:700 16px T,S;text-decoration:none}
+.callb span{font-size:20px}.callb small{flex-basis:100%;font:500 12.5px S;color:var(--mute)}
+.card.is-out .im img{filter:grayscale(.55) opacity(.8)!important}
+.card.is-out .im{position:relative;overflow:hidden}
+.card.is-out .im:after{content:"স্টক শেষ";position:absolute;left:0;right:0;bottom:0;padding:6px 0;background:rgba(31,36,48,.82);color:#fff;text-align:center;font:700 13px S;letter-spacing:.3px}
