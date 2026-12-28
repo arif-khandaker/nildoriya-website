@@ -404,3 +404,33 @@ body:has(.sticky) .inst.on{bottom:72px}
 .card.is-out .im img{filter:grayscale(.55) opacity(.8)!important}
 .card.is-out .im{position:relative;overflow:hidden}
 .card.is-out .im:after{content:"স্টক শেষ";position:absolute;left:0;right:0;bottom:0;padding:6px 0;background:rgba(31,36,48,.82);color:#fff;text-align:center;font:700 13px S;letter-spacing:.3px}
+
+/* book page, wide screens: compact cover card (waves kept), left column carries gift + facts */
+.bkl .gl,.bkl .fl{display:none}
+@media(min-width:820px){
+.bk{align-items:start}
+.bk .cv{display:flex!important;flex-direction:column;align-items:center;padding-bottom:26px}
+.bk .cv img{order:1}
+.bk .cv .rt{order:2;position:static!important;width:auto!important;padding:10px 20px!important;display:inline-flex!important;flex-direction:row!important;align-items:center;gap:8px;margin-top:18px;background:#f0b13a;border:1.5px solid #fff3d1;border-radius:50px;box-shadow:0 8px 18px rgba(0,0,0,.35);position:relative;z-index:2}
+.bk .cv .rt b{writing-mode:horizontal-tb!important;transform:none!important;order:-1;font:700 15px S!important;color:#0b2559!important}
+.bk .cv .rt i{position:static!important;animation:none!important;font-size:18px;color:#0b2559!important}
+.bkl .gl{display:block;margin:22px 0 12px}
+.bkl .fl{display:grid;margin:14px 0 0}
+.bk .gr,.bk .fr{display:none}
+.bkl{align-self:stretch;display:flex;flex-direction:column}
+}
+
+/* journey card on waves (left column, wide screens) */
+.bkl .wv{display:none}
+@media(min-width:820px){
+.bkl .wv{flex:1;display:flex;align-items:center;justify-content:center;margin-top:16px;border-radius:16px;border-top:3px solid #f0b13a;background:#0b2559 url(seigaiha.svg) 0 0/40px 20px;padding:22px 14px}
+.jr{background:#0b2559;border:1.5px solid #f0b13a;border-radius:14px;padding:18px 18px 14px;color:#fff;width:100%;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+.jr h4{margin:0 0 14px;text-align:center;color:#f0b13a;font:700 18px/1.3 T,S;letter-spacing:.2px}
+.jr h4:before,.jr h4:after{content:"✦";font-size:11px;margin:0 8px;vertical-align:2px}
+.jr ol{list-style:none;margin:0;padding:0;position:relative}
+.jr ol:before{content:"";position:absolute;left:15px;top:14px;bottom:14px;width:2px;background:repeating-linear-gradient(180deg,#f0b13a 0 5px,transparent 5px 9px)}
+.jr li{display:flex;gap:13px;align-items:flex-start;padding:7px 0;position:relative}
+.jr li i{flex:none;width:32px;height:32px;border-radius:50%;background:#f0b13a;color:#0b2559;font:700 15px/32px S;font-style:normal;text-align:center;box-shadow:0 0 0 4px #0b2559}
+.jr li b{display:block;font-size:15px;line-height:1.35;color:#fff}
+.jr li small{display:block;color:#cfd8f0;font-size:13px;line-height:1.45;margin-top:1px}
+}
