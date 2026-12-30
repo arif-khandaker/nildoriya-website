@@ -39,6 +39,7 @@ if (!cfg || !cfg.projectId) {
   root.onclick = async e => { const t = e.target.closest("[data-o]"); if (!t) return; try { await fs.updateDoc(fs.doc(db, "orders", t.dataset.o), { st: +t.dataset.s }); } catch (err) { alert("বদলানো যায়নি"); } };
   const watch = () => {
     unsub = fs.onSnapshot(fs.query(fs.collection(db, "orders"), fs.orderBy("createdAt", "desc"), fs.limit(200)), snap => {
+      try { localStorage.setItem("nd_admin", "1"); } catch (e) {}
       ORD = snap.docs.map(d => d.data());
       if (!first) snap.docChanges().forEach(c => { if (c.type === "added") { alertO = c.doc.data(); unseen++; beep(); document.title = "(" + bn(unseen) + ") 🔔 নতুন অর্ডার";
         notify(alertO); } });
@@ -46,7 +47,7 @@ if (!cfg || !cfg.projectId) {
     }, () => { root.innerHTML = '<p style="padding:20px">অর্ডার পড়ার অনুমতি নেই। এই Google ইমেইলটি admins তালিকায় আছে কি না দেখুন।</p>'; });
   };
   authM.onAuthStateChanged(au, u => {
-    if (!u) { if (unsub) unsub(); root.innerHTML = '<div class="bar"><b class="tiro">নীল দরিয়া · অর্ডার বোর্ড</b></div><div style="padding:24px;text-align:center"><p style="margin-bottom:14px">শুধু অ্যাডমিনের জন্য</p><button class="btn gold" id="login">Google দিয়ে ঢুকুন</button></div>'; document.getElementById("login").onclick = () => authM.signInWithPopup(au, new authM.GoogleAuthProvider()); }
+    if (!u) { try { localStorage.removeItem("nd_admin"); } catch (e) {} if (unsub) unsub(); root.innerHTML = '<div class="bar"><b class="tiro">নীল দরিয়া · অর্ডার বোর্ড</b></div><div style="padding:24px;text-align:center"><p style="margin-bottom:14px">শুধু অ্যাডমিনের জন্য</p><button class="btn gold" id="login">Google দিয়ে ঢুকুন</button></div>'; document.getElementById("login").onclick = () => authM.signInWithPopup(au, new authM.GoogleAuthProvider()); }
     else { watch(); keepAwake(); getSW(); }
   });
 }
