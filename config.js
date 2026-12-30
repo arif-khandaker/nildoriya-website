@@ -13,6 +13,7 @@ window.ND_CONFIG = {
     messagingSenderId: "73917316133",
     appId: "1:73917316133:web:e27e347972ac4ba82f53cc"
   },
+  mail: { key: "293426af-5573-465a-a80c-3978c37c62a1", site: "নীল দরিয়া" }, // সরাসরি ইমেইল (Web3Forms; কী গোপন নয়): নতুন অর্ডারে নাম/ফোন/ঠিকানাসহ মেইল আসে
   ntfy: "nd-a1b54a8d8420ccd2ba33",
   form: { id: "1FAIpQLSf0-SKj-atVrMUNDH6zUwF5tTs_NQlCbo7z8Bmu4n2fl48iGg", entry: "entry.1051039310" },
   fbPixel: "2185948156141159",
